@@ -1,77 +1,101 @@
 {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "cards": [
         {
             "type": "쥐띠",
             "general": "작은 호기심이 생각지도 못한 멋진 기회로 이어지는 날이에요. 당신의 반짝이는 직감을 믿고 망설임 없이 한 걸음 내딛어 보세요.",
+            "money_luck": "고정 지출이나 놓치고 있던 지원 혜택을 점검하면 뜻밖의 여유 자금을 발견할 수 있습니다.",
+            "work_love_luck": "상대방의 이야기를 먼저 경청하면 든든한 신뢰와 협조를 얻게 됩니다.",
             "lucky_item": "휴대용 핸드크림",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=휴대용 핸드크림"
+            "lucky_color": "네이비 블루"
         },
         {
             "type": "소띠",
             "general": "그동안 성실하게 쌓아온 노력들이 기분 좋은 결실로 다가옵니다. 스스로를 칭찬하며 여유로운 마음으로 하루를 즐겨보세요.",
+            "money_luck": "충동구매보다 계획된 소비가 큰 만족을 주며, 장기적인 저축·청약 계획을 세우기 좋습니다.",
+            "work_love_luck": "묵묵한 배려가 주변 사람들에게 큰 감동을 주는 따뜻한 하루입니다.",
             "lucky_item": "보온 텀블러",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=보온 텀블러"
+            "lucky_color": "크림 베이지"
         },
         {
             "type": "호랑이띠",
             "general": "자신감 넘치는 에너지가 주변 사람들에게도 큰 활력을 전해주는 날입니다. 마음먹은 일이 있다면 당당하게 추진해보세요, 행운이 당신 편이에요.",
+            "money_luck": "새로운 재테크 정보나 정책 소식에 귀를 기울이면 알짜 기회를 포착할 수 있습니다.",
+            "work_love_luck": "솔직하고 시원시원한 표현이 오해를 풀고 관계를 가깝게 만듭니다.",
             "lucky_item": "비타민 젤리",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=비타민 젤리"
+            "lucky_color": "선셋 오렌지"
         },
         {
             "type": "토끼띠",
             "general": "주변의 따뜻한 온기가 당신을 감싸며 기분 좋은 미소가 가득한 하루가 될 거예요. 작은 배려를 나누면 더 큰 행복이 되어 돌아옵니다.",
+            "money_luck": "소소한 할인 혜택이나 포인트 환급을 꼼꼼히 챙기면 기분 좋은 보너스가 됩니다.",
+            "work_love_luck": "오랜만에 반가운 지인에게 안부 메시지를 보내면 좋은 소식이 들려옵니다.",
             "lucky_item": "라벤더 디퓨저",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=라벤더 디퓨저"
+            "lucky_color": "로즈 핑크"
         },
         {
             "type": "용띠",
             "general": "가슴속에 품고 있던 멋진 아이디어가 반짝반짝 빛을 발하는 날입니다. 당신의 잠재력을 마음껏 펼치면 기대 이상의 성취를 얻게 됩니다.",
-            "lucky_item": "줄노트",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=줄노트"
+            "money_luck": "나를 위한 자기계발이나 꼭 필요한 생활 도구에 투자하면 두 배의 가치로 돌아옵니다.",
+            "work_love_luck": "리더십을 발휘하되 동료의 작은 의견도 존중하면 모두가 당신을 따릅니다.",
+            "lucky_item": "다이어리 노트",
+            "lucky_color": "에메랄드 그린"
         },
         {
             "type": "뱀띠",
             "general": "복잡했던 생각들이 깔끔하게 정리되고 명쾌한 해결책을 찾게 됩니다. 차분한 시간 속에서 내면의 지혜가 빛을 발할 거예요.",
+            "money_luck": "계약이나 신청 서류를 꼼꼼히 확인하면 불필요한 지출을 확실히 막을 수 있습니다.",
+            "work_love_luck": "조용한 카페에서 나누는 깊이 있는 대화가 관계를 한층 돈독하게 해줍니다.",
             "lucky_item": "카모마일 티백",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=카모마일 티백"
+            "lucky_color": "올리브 그린"
         },
         {
             "type": "말띠",
             "general": "활기찬 기운이 넘쳐 발걸음 닿는 곳마다 즐거운 일이 기다리고 있습니다. 새로운 시도나 뜻밖의 만남에서 설레는 행운을 발견해보세요.",
-            "lucky_item": "손목 스트랩",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=손목 스트랩"
+            "money_luck": "활동량이 늘어나는 만큼 교통비나 통신비 할인 혜택을 챙기면 실속이 큽니다.",
+            "work_love_luck": "밝은 인사와 웃음이 처음 만나는 사람에게도 호감을 이끌어냅니다.",
+            "lucky_item": "스마트폰 스트랩",
+            "lucky_color": "머스타드 옐로우"
         },
         {
             "type": "양띠",
             "general": "마음에 평화가 깃들고 소소한 일상 속에서 깊은 위로와 감동을 느끼는 날이에요. 편안한 휴식을 통해 에너지를 가득 충전해보세요.",
+            "money_luck": "가계부를 가볍게 정리하거나 숨은 환급금을 조회해 보기에 아주 좋은 타이밍입니다.",
+            "work_love_luck": "가족이나 가까운 벗과 따뜻한 식사를 함께하며 에너지를 나누어 보세요.",
             "lucky_item": "은은한 무드등",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=은은한 무드등"
+            "lucky_color": "웜 화이트"
         },
         {
             "type": "원숭이띠",
             "general": "번뜩이는 재치와 유쾌함으로 어디서나 사랑받는 하루가 펼쳐집니다. 당신의 긍정적인 웃음이 막힌 일도 술술 풀리게 만드는 열쇠예요.",
+            "money_luck": "유용한 생활 꿀팁이나 무료 문화 혜택을 활용하면 돈도 아끼고 즐거움도 배가됩니다.",
+            "work_love_luck": "유머 감각이 빛을 발해 어색했던 분위기도 금세 화기애애하게 바뀝니다.",
             "lucky_item": "다크 초콜릿",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=다크 초콜릿"
+            "lucky_color": "코랄 레드"
         },
         {
             "type": "닭띠",
             "general": "센스와 안목이 돋보여 계획했던 일들을 막힘없이 척척 해결할 수 있습니다. 스스로를 믿고 부지런히 움직이면 큰 보람을 느낄 거예요.",
+            "money_luck": "꼼꼼한 가격 비교와 자격 조건 확인으로 남들보다 유리한 혜택을 챙길 수 있습니다.",
+            "work_love_luck": "정확하고 깔끔한 일 처리로 주변의 신뢰와 칭찬을 한 몸에 받습니다.",
             "lucky_item": "보습 립밤",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=보습 립밤"
+            "lucky_color": "골드 옐로우"
         },
         {
             "type": "개띠",
             "general": "진심 어린 태도가 사람들의 마음을 움직여 소중한 인연과의 신뢰가 더 깊어집니다. 따뜻한 대화 속에서 기분 좋은 응원을 받게 될 거예요.",
+            "money_luck": "안정적인 자금 관리가 빛을 발하며, 가족·주거 관련 지원 제도를 살펴보면 도움이 됩니다.",
+            "work_love_luck": "약속 시간을 조금 더 여유 있게 챙기면 하루 전체가 순조롭게 흘러갑니다.",
             "lucky_item": "극세사 담요",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=극세사 담요"
+            "lucky_color": "캐러멜 브라운"
         },
         {
             "type": "돼지띠",
             "general": "작지만 확실한 행복과 기분 좋은 소식이 찾아오는 풍요로운 날입니다. 넉넉하고 느긋한 마음으로 오늘 하루의 기쁨을 온전히 누려보세요.",
+            "money_luck": "생각지 못한 할인이나 지원금 소식을 접할 운이 있으니 새로운 공고를 눈여겨보세요.",
+            "work_love_luck": "베푼 만큼 복이 돌아오는 날이니 주변에 작은 간식이나 칭찬을 건네보세요.",
             "lucky_item": "상쾌한 룸스프레이",
-            "coupang_url": "https://link.coupang.com/a/AF8906554?keyword=상쾌한 룸스프레이"
+            "lucky_color": "라벤더 퍼플"
         }
     ]
 }
