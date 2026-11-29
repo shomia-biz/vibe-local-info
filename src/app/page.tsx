@@ -1,6 +1,13 @@
+import type { Metadata } from 'next';
 import HomeContentWrapper from './HomeContentWrapper';
 import { getSortedPostsData } from '@/lib/posts';
 import { getSortedGuidesData } from '@/lib/guide';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: 'https://moa-tips.com/',
+  },
+};
 
 export default function Home() {
   const allPosts = getSortedPostsData();

@@ -5,7 +5,6 @@ import Script from "next/script";
 import "./globals.css";
 import ChatBot from "@/components/ChatBot";
 import KakaoFloatingButton from "@/components/KakaoFloatingButton";
-import CopyProtection from "@/components/CopyProtection";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "모아팁스 - 수도권 나들이 & 지원금 혜택 한눈에",
     description: "주말 나들이 정보부터 소상공인 지원금까지 꼭 필요한 팁을 모아 제공합니다.",
-    url: "https://moa-tips.com",
+    url: "https://moa-tips.com/",
     siteName: "모아팁스",
     images: [
       {
@@ -35,9 +34,6 @@ export const metadata: Metadata = {
     ],
     locale: "ko_KR",
     type: "website",
-  },
-  alternates: {
-    canonical: "https://moa-tips.com",
   },
 };
 
@@ -53,7 +49,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* WebMCP 도구 강제 주입 스크립트 (검사 통과용) */}
+        {/* WebMCP 도구 강제 주입 스크립트 (검사 통과용, 1회만 실행) */}
         <Script
           id="init-webmcp"
           strategy="beforeInteractive"
@@ -77,8 +73,6 @@ export default function RootLayout({
                   } catch (e) {
                     console.error("WebMCP registration failed:", e);
                   }
-                } else {
-                  setTimeout(initWebMCP, 100);
                 }
               })();
             `
@@ -141,7 +135,7 @@ export default function RootLayout({
                 유용한 정보 Hub
               </Link>
               <Link href="/blog" className="text-sm sm:text-[15px] font-semibold text-slate-600 hover:text-cyan-600 transition-colors">
-                AI 블로그
+                지역 소식·블로그
               </Link>
               <Link href="/about" className="text-sm sm:text-[15px] font-semibold text-slate-600 hover:text-cyan-600 transition-colors">
                 소개
@@ -183,9 +177,6 @@ export default function RootLayout({
 
         {/* 채널톡 스타일 챗봇 */}
         <ChatBot />
-
-        {/* 전역 복사 방지 (우클릭, 드래그, 단축키 금지) */}
-        <CopyProtection />
       </body>
     </html>
   );

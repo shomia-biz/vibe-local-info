@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
     title: `${itemData.name} - 모아팁스 상세정보`,
     description: itemData.summary || `${itemData.name}에 대한 상세 정보입니다.`,
     alternates: {
-      canonical: `https://moa-tips.com/detail/${type}/${id}`,
+      canonical: `https://moa-tips.com/detail/${type}/${id}/`,
     },
     openGraph: {
       title: `${itemData.name} - 모아팁스 상세정보`,
       description: itemData.summary || `${itemData.name}에 대한 상세 정보입니다.`,
-      url: `https://moa-tips.com/detail/${type}/${id}`,
+      url: `https://moa-tips.com/detail/${type}/${id}/`,
       type: "website",
       siteName: "모아팁스",
     },
@@ -104,7 +104,7 @@ export default async function DetailPage({ params }: { params: Promise<{ type: s
         }
       }
     }),
-    "url": `https://moa-tips.com/detail/${type}/${id}`
+    "url": `https://moa-tips.com/detail/${type}/${id}/`
   };
 
   return (

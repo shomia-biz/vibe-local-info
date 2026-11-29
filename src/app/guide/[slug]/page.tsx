@@ -1,9 +1,51 @@
 import { getGuideData, getSortedGuidesData } from '@/lib/guide';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import Link from 'next/link';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const guideData = getGuideData(slug);
+
+  if (!guideData) {
+    return {};
+  }
+
+  const imageUrl = guideData.thumbnail || 'https://moa-tips.com/images/og-thumbnail.jpg';
+
+  return {
+    title: `${guideData.title} | 모아팁스`,
+    description: guideData.summary,
+    alternates: {
+      canonical: `https://moa-tips.com/guide/${slug}/`,
+    },
+    openGraph: {
+      title: guideData.title,
+      description: guideData.summary,
+      type: 'article',
+      publishedTime: guideData.date,
+      url: `https://moa-tips.com/guide/${slug}/`,
+      siteName: '모아팁스',
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: guideData.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guideData.title,
+      description: guideData.summary,
+      images: [imageUrl],
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const guides = getSortedGuidesData();
@@ -29,6 +71,33 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <article className="min-h-screen bg-[#F8FAFC] pb-20">
+      {/* 구조화 데이터: Article & BreadcrumbList */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: guideData.title,
+              datePublished: guideData.date,
+              description: guideData.summary,
+              image: guideData.thumbnail || 'https://moa-tips.com/images/og-thumbnail.jpg',
+              author: { '@type': 'Organization', name: '모아팁스' },
+              publisher: { '@type': 'Organization', name: '모아팁스' },
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: '홈', item: 'https://moa-tips.com/' },
+                { '@type': 'ListItem', position: 2, name: '유용한 정보 Hub', item: 'https://moa-tips.com/guide/' },
+                { '@type': 'ListItem', position: 3, name: guideData.title, item: `https://moa-tips.com/guide/${guideData.slug}/` },
+              ],
+            },
+          ]),
+        }}
+      />
       {/* 1. 상단 인트로 / 헤더 영역 */}
       <header className="bg-white border-b border-slate-200 pt-12 pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">

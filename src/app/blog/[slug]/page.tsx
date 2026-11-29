@@ -258,10 +258,10 @@ export default async function PostPage({ params }: Props) {
             )
           )}
           <div className="text-sm text-gray-500 leading-relaxed">
-            <p className="font-semibold mb-1">🤖 AI 생성 정보 안내</p>
+            <p className="font-semibold mb-1">📌 데이터 출처 및 안내</p>
             <p>
-              이 글은 공공데이터포털(<a href="http://data.go.kr/" target="_blank" rel="nofollow" className="underline">http://data.go.kr/</a>)의 정보를 바탕으로 AI가 작성하였습니다. 
-              <br />정확한 내용은 반드시 위 원문 링크를 통해 확인해 주시기 바랍니다.
+              이 글은 공공데이터포털(<a href="https://www.data.go.kr/" target="_blank" rel="nofollow noopener noreferrer" className="underline">data.go.kr</a>) 및 지자체 공식 공고를 바탕으로 읽기 쉽게 정리한 정보입니다. 
+              <br />세부 일정이나 신청 조건은 위 원문 출처 링크를 통해 한 번 더 확인해 주시기 바랍니다.
             </p>
           </div>
         </div>

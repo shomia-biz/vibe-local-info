@@ -1,5 +1,21 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { getSortedGuidesData } from '@/lib/guide';
+
+export const metadata: Metadata = {
+  title: '유용한 정보 Hub | 모아팁스',
+  description: '생활에 힘이 되는 지원금, 부동산, 세금, 문화 등 알짜 꿀팁과 가이드를 한곳에 모았습니다.',
+  alternates: {
+    canonical: 'https://moa-tips.com/guide/',
+  },
+  openGraph: {
+    title: '유용한 정보 Hub | 모아팁스',
+    description: '생활에 힘이 되는 알짜 꿀팁과 가이드를 한곳에 모았습니다.',
+    url: 'https://moa-tips.com/guide/',
+    siteName: '모아팁스',
+    type: 'website',
+  },
+};
 
 export default function GuideListPage() {
   const allGuides = getSortedGuidesData();

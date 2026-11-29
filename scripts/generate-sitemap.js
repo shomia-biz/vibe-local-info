@@ -81,6 +81,33 @@ function generateSitemap() {
     });
   }
 
+  // 4. 상세 정보(Detail) 페이지 동적 추가
+  const localInfoPath = path.join(process.cwd(), 'public/data/local-info.json');
+  if (fs.existsSync(localInfoPath)) {
+    try {
+      const localData = JSON.parse(fs.readFileSync(localInfoPath, 'utf8'));
+      const keys = [
+        "events", "benefits", "nationalEvents", "seoulEvents", "kyeonggiEvents", "incheonEvents",
+        "seoulBenefits", "kyeonggiBenefits", "incheonBenefits", "nationalBenefits",
+        "cultureEvents", "seoulCultureEvents", "kyeonggiCultureEvents", "incheonCultureEvents", "nationalCultureEvents",
+        "exhibitionEvents", "seoulExhibitionEvents", "kyeonggiExhibitionEvents", "incheonExhibitionEvents", "nationalExhibitionEvents"
+      ];
+      keys.forEach(key => {
+        const list = localData[key] || [];
+        list.forEach(item => {
+          if (item && item.id) {
+            xml += '  <url>\n';
+            xml += `    <loc>${domain}/detail/${key}/${item.id}/</loc>\n`;
+            xml += `    <lastmod>${item.updatedAt || today}</lastmod>\n`;
+            xml += '  </url>\n';
+          }
+        });
+      });
+    } catch (e) {
+      console.error('⚠️ local-info.json 파싱 실패:', e.message);
+    }
+  }
+
   xml += '</urlset>\n';
 
   const outputPath = path.join(process.cwd(), 'public/sitemap.xml');
