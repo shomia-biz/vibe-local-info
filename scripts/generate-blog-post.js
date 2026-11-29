@@ -185,19 +185,27 @@ tags: [태그1, 태그2, tags3]
         continue;
       }
 
-      // [3단계] 파일 저장 및 파일명 추출
-      const filenameMatch = fullContent.match(/FILENAME:\s*(.+)/);
+      // [3단계] 파일 저장 및 파일명 추출 (대소문자 구분 없이 FILENAME 추출 및 불량/잘린 글 방지)
+      const filenameMatch = fullContent.match(/FILENAME:\s*(.+)/i);
       let filename = `${today}-${latestItem.id || 'post'}.md`;
       let blogContent = fullContent;
 
       if (filenameMatch) {
         let keyword = filenameMatch[1].trim();
-        keyword = keyword.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-?/, '');
-        filename = `${today}-${keyword}.md`;
-        blogContent = fullContent.replace(/FILENAME:\s*.+/, '').trim();
+        keyword = keyword.replace(/\.md$/i, '').replace(/^\d{4}-\d{2}-\d{2}-?/, '').replace(/[^a-z0-9-_]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+        if (keyword) {
+          filename = `${today}-${keyword}.md`;
+        }
+        blogContent = fullContent.replace(/---\s*\r?\n\s*FILENAME:\s*.+/i, '').replace(/FILENAME:\s*.+/i, '').trim();
       }
 
       blogContent = blogContent.replace(/```markdown|```/g, '').trim();
+
+      // 만약 AI 응답이 중간에 끊겨서 본문이 너무 짧거나 프론트매터가 닫히지 않았다면 저장하지 않고 건너뜀
+      if (blogContent.split('---').length < 3 || blogContent.length < 500) {
+        console.warn(`⚠️ "${latestItem.name}" 글이 불완전하게 생성되어(길이: ${blogContent.length}자) 저장을 건너뜁니다.\n`);
+        continue;
+      }
 
       // YAML Front Matter에서 title과 summary 값을 안전하게 따옴표로 감싸줍니다.
       if (blogContent.startsWith('---')) {

@@ -48,7 +48,8 @@ export function getSortedPostsData(): PostData[] {
         content,
         sourceLink: data.sourceLink || '',
       } as PostData;
-    });
+    })
+    .filter((post) => Boolean(post.title && post.date && post.content && post.content.trim().length >= 200));
 
   // 날짜순으로 정렬
   return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
