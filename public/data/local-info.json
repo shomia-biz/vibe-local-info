@@ -3757,6 +3757,23 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "[아마도예술공간] 정정화 개인전 《유령이 삼켜버린 편지를 찾아서 Ⅱ》",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-10-30",
+      "endDate": "2026-11-29",
+      "location": "아마도예술공간",
+      "target": "누구나",
+      "summary": "정정화 작가의 개인전 《유령이 삼켜버린 편지를 찾아서 Ⅱ》전시 안내",
+      "link": "https://amadoart.org/exhibition/%ec%a0%95%ec%a0%95%ed%99%94-%ea%b0%9c%ec%9d%b8%ec%a0%84-%e3%80%8a%ec%9c%a0%eb%a0%b9%ec%9d%b4-%ec%82%bc%ec%bc%9c%eb%b2%84%eb%a6%b0-%ed%8e%b8%ec%a7%80%eb%a5%bc-%ec%b0%be%ec%95%84%ec%84%9c-%e2%85%b1/",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://amadoart.org/wp-content/uploads/2026/10/20261023_031343-scaled.jpg",
+      "id": 1778713507279,
+      "updatedAt": "2026-11-29"
+    },
+    {
       "name": "[세종뮤지엄갤러리] 최은정 기획초대전",
       "category": "전시",
       "region": "서울",
