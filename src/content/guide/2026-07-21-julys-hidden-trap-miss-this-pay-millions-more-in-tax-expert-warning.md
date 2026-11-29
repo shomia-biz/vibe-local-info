@@ -4,7 +4,7 @@ summary: "개인사업자와 법인사업자가 7월 부가가치세 확정 신�
 date: "2026-07-21"
 category: 세금상식
 tags: [부가가치세, 7월부가세, 개인사업자, 세금신고, 절세팁]
-thumbnail: "https://image.pollinations.ai/prompt/tax%20document%20calculator%20desk?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

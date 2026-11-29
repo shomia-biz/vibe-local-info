@@ -4,7 +4,7 @@ summary: "새롭게 도입된 신생아 특별공급과 개편된 민영주택 �
 date: "2026-07-16"
 category: 부동산
 tags: [신생아특공, 민영주택, 청약, 내집마련, 특별공급]
-thumbnail: "https://image.pollinations.ai/prompt/birth%20household%20private%20housing%20subscription%20shortcut%20winning%20tips?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

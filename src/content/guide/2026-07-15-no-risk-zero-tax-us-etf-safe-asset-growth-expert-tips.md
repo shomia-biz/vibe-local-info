@@ -4,7 +4,7 @@ summary: "해외 주식이나 ETF 투자 시 발생하는 세금을 줄이고 �
 date: "2026-07-15"
 category: 재테크
 tags: [미국ETF, 해외주식, 절세, ISA계좌, 투자상식]
-thumbnail: "https://image.pollinations.ai/prompt/us%20stock%20market%20chart%20growth?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

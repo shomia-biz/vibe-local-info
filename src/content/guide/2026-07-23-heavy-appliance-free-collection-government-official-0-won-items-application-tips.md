@@ -4,7 +4,7 @@ summary: "이사나 가전 교체 시 무거운 폐가전을 비용 없이 편�
 date: "2026-07-23"
 category: 생활꿀팁
 tags: [폐가전수거, 무상방문수거, 대형가전버리기, 환경부서비스, 이사준비]
-thumbnail: "https://image.pollinations.ai/prompt/recycling%20old%20home%20appliances%20truck?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

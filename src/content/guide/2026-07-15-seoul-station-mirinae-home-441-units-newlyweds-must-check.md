@@ -4,7 +4,7 @@ summary: "서울 중심부 역세권에 위치한 신혼부부 특화 공공주�
 date: "2026-07-15"
 category: 부동산
 tags: [서울역미리내집, 신혼부부청약, 공공주택, 서울역세권, 청약정보]
-thumbnail: "https://image.pollinations.ai/prompt/seoul%20station%20new%20apartment%20cityscape?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

@@ -4,7 +4,7 @@ summary: "정부의 지역 균형 발전 정책에 따라, 수도권에서 지�
 date: "2026-07-15"
 category: 세금상식
 tags: [지방이전, 세금감면, 취득세감면, 법인세감면, 부동산세금]
-thumbnail: "https://image.pollinations.ai/prompt/moving%20to%20countryside%20korea%20landscape?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

@@ -4,7 +4,7 @@ summary: "여름 장마철, 제습기를 어디에 두어야 방 안 습기를 �
 date: "2026-07-14"
 category: 살림꿀팁
 tags: [제습기, 장마철, 여름철습기, 제습기위치, 살림노하우]
-thumbnail: "https://image.pollinations.ai/prompt/dehumidifier%20room%20interior?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

@@ -120,7 +120,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         <div className="bg-white rounded-[32px] p-6 sm:p-12 shadow-sm border border-slate-100">
           
           {/* 요약 박스 */}
-          <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 mb-10">
+          <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 mb-8">
             <div className="flex items-center gap-2 mb-3">
               <span className="text-blue-600 font-black">💡 핵심 요약</span>
             </div>
@@ -128,6 +128,30 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
               {guideData.summary}
             </p>
           </div>
+
+          {/* 자동 목차(TOC) 박스 */}
+          {headings.length > 0 && (
+            <nav aria-label="본문 목차" className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 mb-10">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-slate-800 font-black text-base">📑 이 글의 핵심 목차</span>
+              </div>
+              <ol className="space-y-2 text-sm sm:text-[15px] font-bold text-slate-600">
+                {headings.map((heading, idx) => (
+                  <li key={idx}>
+                    <a
+                      href={`#section-${idx}`}
+                      className="hover:text-cyan-600 transition-colors flex items-center gap-2"
+                    >
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-cyan-100 text-cyan-700 text-xs font-black shrink-0">
+                        {idx + 1}
+                      </span>
+                      <span className="break-keep">{heading}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
 
 
           {/* 마크다운 렌더링 영역 */}
@@ -150,6 +174,18 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
             <ReactMarkdown 
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeRaw]}
+              components={{
+                h2: ({ node, children, ...props }) => {
+                  const text = String(children);
+                  const idx = headings.findIndex((h) => h.trim() === text.trim());
+                  const idAttr = idx !== -1 ? `section-${idx}` : undefined;
+                  return (
+                    <h2 id={idAttr} className="scroll-mt-24" {...props}>
+                      {children}
+                    </h2>
+                  );
+                },
+              }}
             >
               {guideData.content}
             </ReactMarkdown>
@@ -166,19 +202,52 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
             </div>
           )}
 
-          {/* CTA 버튼 */}
-          {guideData.cta_link && (
-            <div className="mt-12 pt-8 border-t border-slate-100 text-center">
-              <a 
-                href={guideData.cta_link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-8 py-4 bg-cyan-500 hover:bg-cyan-600 text-white rounded-full font-black text-lg shadow-lg hover:shadow-cyan-200 transition-all hover:-translate-y-1"
-              >
-                홈페이지로 돌아가기 <span className="ml-2">→</span>
-              </a>
-            </div>
-          )}
+          {/* 1분 맞춤 지원금 자가진단 유도 박스 (메인 A안 연결) */}
+          <div className="mt-10 bg-gradient-to-r from-teal-50 via-cyan-50 to-emerald-50 border border-teal-200/80 rounded-2xl p-6 sm:p-8 text-center shadow-sm">
+            <h3 className="text-lg sm:text-xl font-black text-teal-950 mb-2">
+              💰 내가 받을 수 있는 정부·수도권 지원금, 놓치고 있지 않나요?
+            </h3>
+            <p className="text-slate-600 font-medium mb-6 text-sm sm:text-base break-keep">
+              복잡한 공고문을 일일이 찾을 필요 없이, 1분 자가진단으로 내 조건에 딱 맞는 지원금과 혜택을 바로 확인해 보세요.
+            </p>
+            <Link
+              href="/#benefits"
+              className="inline-flex items-center justify-center px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white rounded-full font-black text-base sm:text-lg shadow-lg shadow-teal-100 transition-all hover:-translate-y-0.5"
+            >
+              1분 만에 내 맞춤 지원금 찾기 <span className="ml-2">→</span>
+            </Link>
+          </div>
+
+          {/* 카카오톡 채널 추가 유도 배너 */}
+          <div className="mt-6 bg-[#FEE500]/10 border border-[#FEE500]/30 rounded-2xl p-6 sm:p-8 text-center shadow-sm">
+            <h3 className="text-lg sm:text-xl font-black text-slate-900 mb-2">
+              새로운 지원금·청약·절세 꿀팁, 놓치면 아쉽잖아요! 🥲
+            </h3>
+            <p className="text-slate-600 font-medium mb-6 text-sm sm:text-base break-keep">
+              카카오톡 채널을 추가해 두시면 마감 임박 지원금과 돈이 되는 생활 가이드를 매주 편하게 받아보실 수 있습니다.
+            </p>
+            <a
+              href="http://pf.kakao.com/_CrWxjX?from=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#FEE500] hover:bg-[#F4DC00] text-[#381E1F] font-extrabold px-6 py-3 rounded-full shadow-sm transition-all hover:scale-105"
+            >
+              <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3c-5.5 0-10 3.5-10 7.8 0 2.8 1.8 5.3 4.5 6.6-.2.6-1 3.5-1.1 3.9-.1.4.1.4.3.2.3-.2 4-2.7 4.7-3.1 1.1.2 2.2.3 3.3.3 5.5 0 10-3.5 10-7.8S17.5 3 12 3z" />
+              </svg>
+              무료로 카톡 혜택 알림 받기
+            </a>
+          </div>
+
+          {/* 목록으로 돌아가기 */}
+          <div className="mt-8 pt-6 border-t border-slate-100 flex justify-center">
+            <Link
+              href="/guide"
+              className="text-cyan-600 hover:text-cyan-700 font-bold flex items-center gap-2 transition-colors"
+            >
+              <span>←</span> 유용한 정보 Hub 목록으로 돌아가기
+            </Link>
+          </div>
         </div>
       </div>
 

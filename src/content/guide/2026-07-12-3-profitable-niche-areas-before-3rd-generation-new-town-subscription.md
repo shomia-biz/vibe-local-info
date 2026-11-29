@@ -4,7 +4,7 @@ summary: "3기 신도시 청약을 준비하며 서울 접근성이 좋고 상�
 date: "2026-07-12"
 category: 부동산
 tags: [3기신도시, 청약, 수도권아파트, 내집마련, 부동산정보]
-thumbnail: "https://image.pollinations.ai/prompt/3rd%20generation%20new%20town%20subscription%20niche%20areas?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 

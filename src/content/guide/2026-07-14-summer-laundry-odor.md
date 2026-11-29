@@ -4,7 +4,7 @@ summary: "덥고 습한 여름철마다 고민인 수건과 옷의 꿉꿉한 냄
 date: "2026-07-14"
 category: 살림꿀팁
 tags: [여름빨래, 장마철빨래, 수건냄새, 세탁팁, 살림노하우]
-thumbnail: "https://image.pollinations.ai/prompt/laundry%20room%20summer%20sunlight?width=800&height=400&nologo=true"
+thumbnail: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80"
 cta_link: "https://moa-tips.com"
 ---
 
