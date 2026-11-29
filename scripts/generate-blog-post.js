@@ -38,14 +38,15 @@ async function generatePost() {
     // [1단계] 최신 데이터 확인
     const localData = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
     
-    // 서울, 경기, 인천, 전국 등 새롭게 분류된 모든 데이터를 하나로 합쳐서 블로그 글 후보로 만듭니다.
+    // 지원금·혜택(A안) 데이터를 최우선 후보로 두고, 이후 행사·전시(B안) 데이터를 합쳐서 블로그 글 후보로 만듭니다.
     const allItems = [
-      ...localData.events, ...localData.benefits,
-      ...localData.cultureEvents, ...localData.exhibitionEvents,
-      ...localData.seoulEvents, ...localData.kyeonggiEvents, ...localData.incheonEvents, ...localData.nationalEvents,
-      ...localData.seoulCultureEvents, ...localData.kyeonggiCultureEvents, ...localData.incheonCultureEvents, ...localData.nationalCultureEvents,
-      ...localData.seoulExhibitionEvents, ...localData.kyeonggiExhibitionEvents, ...localData.incheonExhibitionEvents, ...localData.nationalExhibitionEvents,
-      ...localData.seoulBenefits, ...localData.kyeonggiBenefits, ...localData.incheonBenefits, ...localData.nationalBenefits
+      ...(localData.benefits || []),
+      ...(localData.seoulBenefits || []), ...(localData.kyeonggiBenefits || []), ...(localData.incheonBenefits || []), ...(localData.nationalBenefits || []),
+      ...(localData.events || []),
+      ...(localData.seoulEvents || []), ...(localData.kyeonggiEvents || []), ...(localData.incheonEvents || []), ...(localData.nationalEvents || []),
+      ...(localData.cultureEvents || []), ...(localData.exhibitionEvents || []),
+      ...(localData.seoulCultureEvents || []), ...(localData.kyeonggiCultureEvents || []), ...(localData.incheonCultureEvents || []), ...(localData.nationalCultureEvents || []),
+      ...(localData.seoulExhibitionEvents || []), ...(localData.kyeonggiExhibitionEvents || []), ...(localData.incheonExhibitionEvents || []), ...(localData.nationalExhibitionEvents || [])
     ];
     
     if (allItems.length === 0) {

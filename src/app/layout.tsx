@@ -17,11 +17,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://moa-tips.com"),
-  title: "모아팁스 - 수도권 나들이 & 지원금 혜택 한눈에",
-  description: "주말 나들이 정보부터 소상공인 지원금까지 꼭 필요한 팁을 모아 제공합니다.",
+  title: "모아팁스 - 정부·수도권 지원금 조회 & 생활 꿀팁·주말 나들이",
+  description: "1분 맞춤 정부·지자체 지원금 찾기부터 청년·소상공인·주거 혜택 가이드, 수도권 주말 나들이 정보까지 한눈에 확인하세요.",
   openGraph: {
-    title: "모아팁스 - 수도권 나들이 & 지원금 혜택 한눈에",
-    description: "주말 나들이 정보부터 소상공인 지원금까지 꼭 필요한 팁을 모아 제공합니다.",
+    title: "모아팁스 - 정부·수도권 지원금 조회 & 생활 꿀팁·주말 나들이",
+    description: "1분 맞춤 정부·지자체 지원금 찾기부터 청년·소상공인·주거 혜택 가이드, 수도권 주말 나들이 정보까지 한눈에 확인하세요.",
     url: "https://moa-tips.com/",
     siteName: "모아팁스",
     images: [
@@ -115,7 +115,7 @@ export default function RootLayout({
               "@type": "WebSite",
               "name": "모아팁스",
               "url": "https://moa-tips.com",
-              "description": "수도권 주민을 위한 지역 행사, 축제, 지원금, 혜택 정보"
+              "description": "정부·수도권(서울·경기·인천) 맞춤 지원금과 생활 꿀팁, 주말 나들이·축제 정보"
             })
           }}
         />
@@ -158,7 +158,7 @@ export default function RootLayout({
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
               <div>
                 <p className="font-bold text-lg text-white mb-2">모아팁스🍯</p>
-                <p className="text-sm">수도권(서울, 경기, 인천) 지역 행사, 축제 및 지원금 정보</p>
+                <p className="text-sm">정부·수도권(서울·경기·인천) 맞춤 지원금과 생활 꿀팁, 주말 나들이·축제 정보</p>
                 <p className="text-xs text-slate-500 mt-2">© 2026 모아팁스. All rights reserved.</p>
               </div>
               <div className="flex flex-wrap gap-4 sm:gap-6 text-sm">

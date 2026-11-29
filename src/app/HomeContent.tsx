@@ -575,299 +575,25 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-        {/* Hero Section */}
+        {/* Hero Section (A안: 지원금·생활혜택 메인 + B안: 주말 나들이 서브) */}
         <section className="text-center pt-8 pb-0">
-          {/* <div className="inline-block px-4 py-1.5 mb-6 bg-cyan-50 text-cyan-600 rounded-full text-sm font-bold tracking-tight animate-flash-pulse shadow-sm border border-cyan-100">
-            오늘 <span className="text-amber-600 font-black">{newInfoCount}</span>개의 새로운 정보가 도착했습니다 💌
-          </div> */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-2 tracking-tight leading-tight break-keep">
-            수도권 나들이부터<br className="sm:hidden" /> 정부 지원금 혜택까지 한눈에,<br className="hidden sm:block" /> <span className="text-cyan-500">모아팁스</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-3 tracking-tight leading-tight break-keep">
+            정부·수도권 지원금 혜택부터<br className="sm:hidden" /> 생활 꿀팁·주말 나들이까지,<br className="hidden sm:block" /> <span className="text-cyan-500">모아팁스</span>
           </h1>
           <p className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto font-medium break-keep">
-            서울, 경기, 인천 지역의 놓치기 아쉬운 정보를 엄선했습니다.<br />
-            모아팁스에서 생활에 힘이 되는 혜택을 지금 바로 확인해 보세요.
+            1분 맞춤 지원금 자가진단부터 꼭 챙겨야 할 생활 가이드,<br />
+            서울·경기·인천 주말 나들이 정보까지 한곳에서 확인해 보세요.
           </p>
         </section>
 
         <div className="space-y-3">
-          {/* 수도권 날씨 정보 위젯 */}
-          <div className="bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-blue-100/50 rounded-[32px] p-1 shadow-sm space-y-1">
-            {/* 첫 번째 줄: 오늘 날씨 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-[10px] px-8 py-2 flex flex-col md:grid md:grid-cols-[100px_1fr_1fr_1fr_100px] items-center gap-6 md:gap-0">
-              {/* 왼쪽: 타이틀 */}
-              <div className="flex flex-col items-center md:items-start md:pr-4 md:border-r border-slate-100 w-full">
-                <span className="text-[14px] font-black text-cyan-600 mb-0.5 whitespace-nowrap">오늘 날씨</span>
-                <span className="text-[11px] font-bold text-slate-400">수도권</span>
-              </div>
-
-              {/* 중앙: 도시별 날씨 */}
-              {[
-                { id: 0, city: '서울' },
-                { id: 1, city: '경기' },
-                { id: 2, city: '인천' }
-              ].map((loc, idx) => {
-                const currentW = weatherData?.[loc.id]?.current;
-                const currentA = airQualityData?.[loc.id]?.current;
-                
-                // 네이버 데이터가 있으면 적용, 없으면 Open-Meteo 기본값
-                const isNaver = currentW?.naverTemp !== undefined;
-                const temp = currentW ? (isNaver ? currentW.naverTemp + '°' : Math.round(currentW.temperature_2m) + '°') : '-°';
-                
-                const getNaverIcon = (cond: string) => {
-                  if (cond.includes('맑음')) return '☀️';
-                  if (cond.includes('구름많음')) return '⛅';
-                  if (cond.includes('흐림')) return '☁️';
-                  if (cond.includes('비')) return '🌧️';
-                  if (cond.includes('눈')) return '❄️';
-                  if (cond.includes('소나기')) return '🌦️';
-                  if (cond.includes('천둥')) return '⛈️';
-                  return '☀️'; // 기본값
-                };
-                
-                const wInfo = currentW ? (isNaver ? { desc: currentW.naverCond, icon: getNaverIcon(currentW.naverCond) } : getWeatherInfo(currentW.weather_code)) : { desc: '로딩중', icon: '⏳' };
-                const dustInfo = currentA ? getDustLevel(currentA.pm10) : { level: '-', color: 'text-slate-400' };
-
-                return (
-                  <div key={loc.city}
-                    onClick={() => setSelectedCityForModal(loc.city)}
-                    className={`flex items-center gap-4 w-full justify-center md:justify-start md:pl-10 cursor-pointer hover:bg-slate-50/50 rounded-xl transition-colors py-1 ${idx !== 2 ? 'md:border-r border-slate-50' : ''}`}>
-                    <span className="text-[15px] font-black text-slate-700 min-w-[30px]">{loc.city}</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">{wInfo.icon}</span>
-                      <span className="text-[18px] font-black text-slate-900">{temp}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-bold text-slate-500">{wInfo.desc}</span>
-                      <span className="w-px h-2 bg-slate-200"></span>
-                      <span className={`text-[10px] font-black ${dustInfo.color}`}>
-                        미세: {dustInfo.level}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {/* 오른쪽: 기준 시간 */}
-              <div className="md:pl-4 md:border-l border-slate-100 hidden lg:flex justify-end w-full">
-                <span className="text-[12px] font-bold text-slate-300 whitespace-nowrap">
-                  {weatherLastUpdated ? `${weatherLastUpdated} 기준` : '업데이트 중...'}
-                </span>
-              </div>
-            </div>
-
-            {/* 두 번째 줄: 주말 예보 (사용자 요청으로 임시 숨김 처리) */}
-            {false && (
-              <div className="bg-white/60 backdrop-blur-md rounded-b-[30px] rounded-t-[10px] px-8 py-2 md:grid md:grid-cols-[100px_1fr_1fr_1fr_100px] items-center gap-6 md:gap-0">
-                <div className="flex flex-col items-center md:items-start md:pr-4 md:border-r border-slate-100 w-full">
-                  <span className="text-[14px] font-black text-rose-500 mb-0.5 whitespace-nowrap">주말 예보</span>
-                  <span className="text-[11px] font-bold text-slate-400">수도권</span>
-                </div>
-
-                {[
-                  { id: 0, region: '서울' },
-                  { id: 1, region: '경기' },
-                  { id: 2, region: '인천' }
-                ].map((r, idx) => {
-                  const daily = weatherData?.[r.id]?.daily;
-                  let sat = { temp: '-', icon: '⏳' };
-                  let sun = { temp: '-', icon: '⏳' };
-                  if (daily && daily.time) {
-                    const satIdx = daily.time.findIndex((t: string) => new Date(t).getDay() === 6);
-                    const sunIdx = daily.time.findIndex((t: string) => new Date(t).getDay() === 0);
-                    if (satIdx !== -1) sat = { temp: Math.round(daily.temperature_2m_max[satIdx]) + '°', icon: getWeatherInfo(daily.weather_code[satIdx]).icon };
-                    if (sunIdx !== -1) sun = { temp: Math.round(daily.temperature_2m_max[sunIdx]) + '°', icon: getWeatherInfo(daily.weather_code[sunIdx]).icon };
-                  }
-
-                  return (
-                    <div key={r.region} className={`flex items-center gap-4 w-full justify-center md:justify-start md:pl-10 ${idx !== 2 ? 'md:border-r border-slate-50' : ''}`}>
-                      <span className="text-[15px] font-black text-slate-700 min-w-[30px]">{r.region}</span>
-                      <div className="flex items-center gap-4 bg-slate-50/50 px-3 py-1 rounded-xl border border-slate-100">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] font-bold text-blue-500">토</span>
-                          <span className="text-sm">{sat.icon}</span>
-                          <span className="text-[14px] font-extrabold text-slate-700">{sat.temp}</span>
-                        </div>
-                        <div className="w-px h-2.5 bg-slate-200"></div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] font-bold text-rose-500">일</span>
-                          <span className="text-sm">{sun.icon}</span>
-                          <span className="text-[14px] font-extrabold text-slate-700">{sun.temp}</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-
-                <div className="md:pl-4 md:border-l border-slate-100 hidden lg:flex justify-end w-full">
-                  <span className="text-[12px] font-bold text-slate-300 whitespace-nowrap italic">
-                    야외활동 추천 🌳
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 유용한 정보 Hub (가이드) */}
-          {guidePosts.length > 0 && (
-            <div className="mt-8 mb-4">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>💡</span> 유용한 정보 Hub
-                </h2>
-              </div>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {guidePosts
-                  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-                  .slice((currentGuidePage - 1) * 3, currentGuidePage * 3)
-                  .map((guide) => (
-                    <Link 
-                      key={guide.slug} 
-                      href={`/guide/${guide.slug}`}
-                      className="group flex flex-col bg-slate-900 rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 relative aspect-[4/3] border border-slate-100"
-                    >
-                      <img 
-                        src={guide.thumbnail || 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'} 
-                        alt={guide.title}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                      
-                      {/* 상단 뱃지 영역: 카테고리(좌측), 날짜(우측) */}
-                      <div className="absolute top-0 left-0 w-full p-5 sm:p-6 flex justify-between items-start z-10">
-                        <div className="bg-black/50 text-yellow-400 text-xs font-bold px-3 py-1 rounded-md border border-yellow-400/30">
-                          {guide.category}
-                        </div>
-                        <div className="text-slate-200 text-[11px] font-bold px-2 py-1 bg-black/30 rounded-md backdrop-blur-sm border border-white/10">
-                          {guide.date}
-                        </div>
-                      </div>
-
-                      {/* 하단 텍스트 및 버튼 영역 (기존 크기 유지) */}
-                      <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-end items-center text-center">
-                        <h3 className="text-xl sm:text-2xl font-black text-white mb-4 leading-tight drop-shadow-lg break-keep">
-                          <span className="text-yellow-400">{guide.title.split(' ')[0]}</span>{' '}
-                          {guide.title.split(' ').slice(1).join(' ')}
-                        </h3>
-                        <div className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-6 py-2 rounded-full shadow-lg transition-colors inline-flex items-center gap-1">
-                          자세히보기 <span className="text-lg leading-none">›</span>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-              </div>
-
-              {/* 가이드 페이징 */}
-              {guidePosts.length > 3 && (
-                <div className="flex justify-center items-center gap-2 mt-8">
-                  <button
-                    onClick={() => setCurrentGuidePage(prev => Math.max(1, prev - 1))}
-                    disabled={currentGuidePage === 1}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
-                  >
-                    &larr;
-                  </button>
-                  {(() => {
-                    const totalPages = Math.ceil(guidePosts.length / 3) || 1;
-                    const pages = [];
-                    if (totalPages <= 5) {
-                      for (let i = 1; i <= totalPages; i++) pages.push(i);
-                    } else {
-                      if (currentGuidePage <= 3) {
-                        pages.push(1, 2, 3, 4, '...', totalPages);
-                      } else if (currentGuidePage >= totalPages - 2) {
-                        pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
-                      } else {
-                        pages.push(1, '...', currentGuidePage - 1, currentGuidePage, currentGuidePage + 1, '...', totalPages);
-                      }
-                    }
-
-                    return pages.map((p, idx) => (
-                      p === '...' ? (
-                        <span key={`guide-dots-${idx}`} className="text-slate-300 text-sm px-1">...</span>
-                      ) : (
-                        <button
-                          key={`guide-page-${p}`}
-                          onClick={() => setCurrentGuidePage(p as number)}
-                          className={`w-10 h-10 flex items-center justify-center rounded-full font-bold transition-colors shadow-sm ${currentGuidePage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
-                        >
-                          {p}
-                        </button>
-                      )
-                    ));
-                  })()}
-                  <button
-                    onClick={() => setCurrentGuidePage(prev => Math.min(Math.ceil(guidePosts.length / 3), prev + 1))}
-                    disabled={currentGuidePage >= Math.ceil(guidePosts.length / 3)}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
-                  >
-                    &rarr;
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* 메인 카테고리 대형 버튼 2개 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 mb-4">
-            {/* 1. 지원금·혜택: 은은한 민트-에메랄드 파스텔 */}
-            <button
-              onClick={() => {
-                document.getElementById('benefits')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="flex flex-col items-center justify-center p-7 bg-gradient-to-br from-cyan-50 via-teal-50 to-emerald-50 hover:from-cyan-100/70 hover:to-emerald-100/70 text-slate-800 rounded-[28px] border border-teal-100 hover:border-teal-300 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-teal-100/60 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
-                💰
-              </div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-teal-950 group-hover:text-teal-700 transition-colors">지원금·혜택 모아보기</span>
-              <span className="text-teal-700/80 text-sm font-medium mt-1">청년, 소상공인, 우리 가족 모두를 위한 알짜 정보</span>
-            </button>
-
-            {/* 2. 행사/축제: 따뜻한 살구 피치 파스텔 */}
-            <button
-              onClick={() => {
-                document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="flex flex-col items-center justify-center p-7 bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 hover:from-orange-100/70 hover:to-rose-100/70 text-slate-800 rounded-[28px] border border-orange-100 hover:border-orange-300 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-orange-100/60 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
-                🎡
-              </div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-orange-950 group-hover:text-orange-700 transition-colors">모아팁스 행사/축제</span>
-              <span className="text-orange-700/80 text-sm font-medium mt-1">수도권에서 열리는 다양한 문화·예술·전시 모아보기</span>
-            </button>
-          </div>
-
-          {/* 오늘의 운세 유도 배너: 은은한 라벤더 파스텔 */}
-          <div className="mb-8 mt-2">
-            <Link 
-              href="/fortune"
-              className="group relative flex flex-col sm:flex-row items-center justify-between bg-gradient-to-r from-purple-50 via-indigo-50 to-violet-50 hover:from-purple-100/60 hover:to-violet-100/60 rounded-[28px] p-6 sm:px-10 border border-purple-100 hover:border-purple-300 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-            >
-              <div className="relative z-10 flex items-center gap-4 sm:gap-6 mb-4 sm:mb-0 text-center sm:text-left">
-                <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-purple-100/60 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shrink-0">
-                  🔮
-                </div>
-                <div>
-                  <h3 className="text-purple-950 font-black text-xl sm:text-2xl mb-1 tracking-tight group-hover:text-purple-700 transition-colors">나의 오늘의 띠별 운세는?</h3>
-                  <p className="text-purple-700/80 font-medium text-sm sm:text-base">12지신이 알려주는 행운의 메시지와 맞춤형 럭키 아이템 확인하기 ✨</p>
-                </div>
-              </div>
-
-              <div className="relative z-10 whitespace-nowrap bg-white hover:bg-purple-50 text-purple-900 border border-purple-200/80 px-6 py-3 rounded-full font-bold text-sm transition-all shadow-sm hover:shadow flex items-center gap-2">
-                운세 확인하러 가기 <span className="group-hover:translate-x-1 transition-transform text-purple-600">→</span>
-              </div>
-            </Link>
-          </div>
-
-          {/* 1분 자가진단 툴 및 AI 블로그 */}
-          <div className="flex flex-col lg:flex-row gap-6 mb-8 mt-6">
+          {/* 1층(최상단 주인공): 1분 지원금 자가진단 툴 및 최신 지원금·지역 소식 */}
+          <div className="flex flex-col lg:flex-row gap-6 mb-6 mt-4">
             {/* 1분 자가진단 툴 */}
             <section className="w-full lg:w-1/2 bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-100 rounded-[32px] p-6 sm:p-8 shadow-sm flex flex-col justify-center">
               <div className="text-center mb-6">
                 <h2 className="text-2xl font-black text-teal-800 mb-2">1분 만에 끝나는 내 지원금 찾기 🔍</h2>
-                <p className="text-teal-600 font-medium text-sm sm:text-base">나에게 딱 맞는 혜택을 빠르고 간편하게 찾아보세요!</p>
+                <p className="text-teal-600 font-medium text-sm sm:text-base">나에게 딱 맞는 정부·지자체 혜택을 빠르고 간편하게 찾아보세요!</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto w-full">
@@ -951,11 +677,11 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
               </div>
             </section>
 
-            {/* AI 블로그 */}
+            {/* 최신 지원금·지역 소식 블로그 */}
             <section className="w-full lg:w-1/2 bg-white border border-slate-200 rounded-[32px] p-5 shadow-sm flex flex-col min-h-[220px]">
               <div>
                 <h2 className="text-xl font-black text-teal-800 mb-2">
-                  놓치면 무조건 손해! AI가 골라주는 알짜배기 정보 🎁
+                  놓치면 손해! 꼭 챙겨야 할 지원금·지역 소식 🎁
                 </h2>
                 <div className="flex flex-col gap-1.5">
                   {blogPosts
@@ -1037,6 +763,138 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
               </div>
             </section>
           </div>
+
+          {/* 2층: 메인 카테고리 대형 버튼 2개 (A안 메인: 지원금·혜택 / B안 서브: 주말 나들이·행사) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 mb-4">
+            {/* 1. 지원금·혜택: 은은한 민트-에메랄드 파스텔 */}
+            <button
+              onClick={() => {
+                document.getElementById('benefits')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="flex flex-col items-center justify-center p-7 bg-gradient-to-br from-cyan-50 via-teal-50 to-emerald-50 hover:from-cyan-100/70 hover:to-emerald-100/70 text-slate-800 rounded-[28px] border border-teal-100 hover:border-teal-300 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-teal-100/60 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                💰
+              </div>
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-teal-950 group-hover:text-teal-700 transition-colors">지원금·혜택 모아보기</span>
+              <span className="text-teal-700/80 text-sm font-medium mt-1">청년, 소상공인, 우리 가족 모두를 위한 맞춤 지원금</span>
+            </button>
+
+            {/* 2. 행사/축제: 따뜻한 살구 피치 파스텔 */}
+            <button
+              onClick={() => {
+                document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="flex flex-col items-center justify-center p-7 bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 hover:from-orange-100/70 hover:to-rose-100/70 text-slate-800 rounded-[28px] border border-orange-100 hover:border-orange-300 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-orange-100/60 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                🎡
+              </div>
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-orange-950 group-hover:text-orange-700 transition-colors">이번 주말 나들이·축제</span>
+              <span className="text-orange-700/80 text-sm font-medium mt-1">서울·경기·인천 주말 날씨와 가볼 만한 문화·전시 모아보기</span>
+            </button>
+          </div>
+
+          {/* 3층: 유용한 정보 Hub (핵심 생활·지원금 가이드) */}
+          {guidePosts.length > 0 && (
+            <div className="mt-8 mb-4">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>💡</span> 유용한 정보 Hub
+                </h2>
+              </div>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {guidePosts
+                  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                  .slice((currentGuidePage - 1) * 3, currentGuidePage * 3)
+                  .map((guide) => (
+                    <Link 
+                      key={guide.slug} 
+                      href={`/guide/${guide.slug}`}
+                      className="group flex flex-col bg-slate-900 rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 relative aspect-[4/3] border border-slate-100"
+                    >
+                      <img 
+                        src={guide.thumbnail || 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'} 
+                        alt={guide.title}
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                      
+                      {/* 상단 뱃지 영역: 카테고리(좌측), 날짜(우측) */}
+                      <div className="absolute top-0 left-0 w-full p-5 sm:p-6 flex justify-between items-start z-10">
+                        <div className="bg-black/50 text-yellow-400 text-xs font-bold px-3 py-1 rounded-md border border-yellow-400/30">
+                          {guide.category}
+                        </div>
+                        <div className="text-slate-200 text-[11px] font-bold px-2 py-1 bg-black/30 rounded-md backdrop-blur-sm border border-white/10">
+                          {guide.date}
+                        </div>
+                      </div>
+
+                      {/* 하단 텍스트 및 버튼 영역 */}
+                      <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-end items-center text-center">
+                        <h3 className="text-xl sm:text-2xl font-black text-white mb-4 leading-tight drop-shadow-lg break-keep">
+                          <span className="text-yellow-400">{guide.title.split(' ')[0]}</span>{' '}
+                          {guide.title.split(' ').slice(1).join(' ')}
+                        </h3>
+                        <div className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-6 py-2 rounded-full shadow-lg transition-colors inline-flex items-center gap-1">
+                          자세히보기 <span className="text-lg leading-none">›</span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+              </div>
+
+              {/* 가이드 페이징 */}
+              {guidePosts.length > 3 && (
+                <div className="flex justify-center items-center gap-2 mt-8">
+                  <button
+                    onClick={() => setCurrentGuidePage(prev => Math.max(1, prev - 1))}
+                    disabled={currentGuidePage === 1}
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
+                  >
+                    &larr;
+                  </button>
+                  {(() => {
+                    const totalPages = Math.ceil(guidePosts.length / 3) || 1;
+                    const pages = [];
+                    if (totalPages <= 5) {
+                      for (let i = 1; i <= totalPages; i++) pages.push(i);
+                    } else {
+                      if (currentGuidePage <= 3) {
+                        pages.push(1, 2, 3, 4, '...', totalPages);
+                      } else if (currentGuidePage >= totalPages - 2) {
+                        pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+                      } else {
+                        pages.push(1, '...', currentGuidePage - 1, currentGuidePage, currentGuidePage + 1, '...', totalPages);
+                      }
+                    }
+
+                    return pages.map((p, idx) => (
+                      p === '...' ? (
+                        <span key={`guide-dots-${idx}`} className="text-slate-300 text-sm px-1">...</span>
+                      ) : (
+                        <button
+                          key={`guide-page-${p}`}
+                          onClick={() => setCurrentGuidePage(p as number)}
+                          className={`w-10 h-10 flex items-center justify-center rounded-full font-bold transition-colors shadow-sm ${currentGuidePage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                        >
+                          {p}
+                        </button>
+                      )
+                    ));
+                  })()}
+                  <button
+                    onClick={() => setCurrentGuidePage(prev => Math.min(Math.ceil(guidePosts.length / 3), prev + 1))}
+                    disabled={currentGuidePage >= Math.ceil(guidePosts.length / 3)}
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
+                  >
+                    &rarr;
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 지원금/혜택 정보 */}
@@ -1238,12 +1096,72 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
         {/* <AdBanner /> */}
         {/* <CoupangBanner /> */}
 
-        {/* 모아팁스 행사/축제 */}
-        <section id="events" className="scroll-mt-20">
+        {/* B안 서브 섹션: 수도권 날씨 정보 + 이번 주말 수도권 나들이 · 행사/축제 */}
+        <section id="events" className="scroll-mt-20 pt-4">
+          {/* 수도권 날씨 정보 위젯 (주말 나들이 참고용) */}
+          <div className="bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-blue-100/50 rounded-[32px] p-1 shadow-sm mb-6">
+            <div className="bg-white/80 backdrop-blur-md rounded-[28px] px-8 py-2.5 flex flex-col md:grid md:grid-cols-[110px_1fr_1fr_1fr_100px] items-center gap-6 md:gap-0">
+              <div className="flex flex-col items-center md:items-start md:pr-4 md:border-r border-slate-100 w-full">
+                <span className="text-[14px] font-black text-cyan-600 mb-0.5 whitespace-nowrap">나들이 날씨</span>
+                <span className="text-[11px] font-bold text-slate-400">수도권 실시간</span>
+              </div>
+
+              {[
+                { id: 0, city: '서울' },
+                { id: 1, city: '경기' },
+                { id: 2, city: '인천' }
+              ].map((loc, idx) => {
+                const currentW = weatherData?.[loc.id]?.current;
+                const currentA = airQualityData?.[loc.id]?.current;
+                const isNaver = currentW?.naverTemp !== undefined;
+                const temp = currentW ? (isNaver ? currentW.naverTemp + '°' : Math.round(currentW.temperature_2m) + '°') : '-°';
+
+                const getNaverIcon = (cond: string) => {
+                  if (cond.includes('맑음')) return '☀️';
+                  if (cond.includes('구름많음')) return '⛅';
+                  if (cond.includes('흐림')) return '☁️';
+                  if (cond.includes('비')) return '🌧️';
+                  if (cond.includes('눈')) return '❄️';
+                  if (cond.includes('소나기')) return '🌦️';
+                  if (cond.includes('천둥')) return '⛈️';
+                  return '☀️';
+                };
+
+                const wInfo = currentW ? (isNaver ? { desc: currentW.naverCond, icon: getNaverIcon(currentW.naverCond) } : getWeatherInfo(currentW.weather_code)) : { desc: '로딩중', icon: '⏳' };
+                const dustInfo = currentA ? getDustLevel(currentA.pm10) : { level: '-', color: 'text-slate-400' };
+
+                return (
+                  <div key={loc.city}
+                    onClick={() => setSelectedCityForModal(loc.city)}
+                    className={`flex items-center gap-4 w-full justify-center md:justify-start md:pl-10 cursor-pointer hover:bg-slate-50/50 rounded-xl transition-colors py-1 ${idx !== 2 ? 'md:border-r border-slate-50' : ''}`}>
+                    <span className="text-[15px] font-black text-slate-700 min-w-[30px]">{loc.city}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl">{wInfo.icon}</span>
+                      <span className="text-[18px] font-black text-slate-900">{temp}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[12px] font-bold text-slate-500">{wInfo.desc}</span>
+                      <span className="w-px h-2 bg-slate-200"></span>
+                      <span className={`text-[10px] font-black ${dustInfo.color}`}>
+                        미세: {dustInfo.level}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="md:pl-4 md:border-l border-slate-100 hidden lg:flex justify-end w-full">
+                <span className="text-[12px] font-bold text-slate-300 whitespace-nowrap">
+                  {weatherLastUpdated ? `${weatherLastUpdated} 기준` : '업데이트 중...'}
+                </span>
+              </div>
+            </div>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-4">
             <div className="flex items-center gap-3">
               <span className="text-3xl">🎈</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">모아팁스 행사/축제</h2>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">이번 주말 수도권 나들이 · 행사/축제</h2>
             </div>
 
             {/* 필터 컨트롤 */}
@@ -1453,6 +1371,28 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
         </section>
 
 
+        {/* 오늘의 운세 유도 배너: 은은한 라벤더 파스텔 (서브 즐길거리) */}
+        <div className="mb-8 mt-4">
+          <Link 
+            href="/fortune"
+            className="group relative flex flex-col sm:flex-row items-center justify-between bg-gradient-to-r from-purple-50 via-indigo-50 to-violet-50 hover:from-purple-100/60 hover:to-violet-100/60 rounded-[28px] p-6 sm:px-10 border border-purple-100 hover:border-purple-300 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+          >
+            <div className="relative z-10 flex items-center gap-4 sm:gap-6 mb-4 sm:mb-0 text-center sm:text-left">
+              <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-purple-100/60 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shrink-0">
+                🔮
+              </div>
+              <div>
+                <h3 className="text-purple-950 font-black text-xl sm:text-2xl mb-1 tracking-tight group-hover:text-purple-700 transition-colors">나의 오늘의 띠별 운세는?</h3>
+                <p className="text-purple-700/80 font-medium text-sm sm:text-base">12지신이 알려주는 행운의 메시지와 맞춤형 럭키 아이템 확인하기 ✨</p>
+              </div>
+            </div>
+
+            <div className="relative z-10 whitespace-nowrap bg-white hover:bg-purple-50 text-purple-900 border border-purple-200/80 px-6 py-3 rounded-full font-bold text-sm transition-all shadow-sm hover:shadow flex items-center gap-2">
+              운세 확인하러 가기 <span className="group-hover:translate-x-1 transition-transform text-purple-600">→</span>
+            </div>
+          </Link>
+        </div>
+
         {/* Promo Banner */}
         <section className="bg-gradient-to-br from-cyan-500 to-blue-600 rounded-[24px] p-6 sm:p-8 text-white overflow-hidden relative shadow-xl shadow-cyan-100/50">
           <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
@@ -1491,22 +1431,22 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
             <div className="flex-1">
               <h3 className="text-lg font-bold text-slate-700 mb-2">🎁 어떤 정보를 제공하나요?</h3>
               <p className="text-slate-500 text-sm leading-relaxed">
-                문화생활부터 경제적 지원까지 일상에 꼭 필요한 꿀팁들을 전합니다. 
-                가족, 연인과 함께하기 좋은 지역 축제와 전시 소식은 물론, <strong>청년 월세 지원, 소상공인 대출, 육아 수당</strong>과 같이 내 삶에 실질적인 보탬이 되는 필수 행정 정보들을 한눈에 보기 쉽게 정리해 드립니다.
+                경제적 지원부터 주말 여가까지 일상에 꼭 필요한 꿀팁들을 전합니다. 
+                <strong>청년 월세 지원, 소상공인 정책자금, 육아·주거 수당</strong>과 같이 내 삶에 실질적인 보탬이 되는 필수 지원금 정보는 물론, 가족·연인과 함께하기 좋은 수도권 주말 축제와 전시 소식을 한눈에 보기 쉽게 정리해 드립니다.
               </p>
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-bold text-slate-700 mb-2">✨ 어떻게 이용하나요?</h3>
               <p className="text-slate-500 text-sm leading-relaxed">
                 번거로운 회원가입 절차 없이 누구나 편하게, 언제든 무료로 이용하실 수 있습니다. 
-                특히 <strong>'1분 자가진단 툴'</strong>을 활용하시면 수많은 정보 중 내 조건에 꼭 맞는 혜택만 쏙쏙 골라서 즉시 확인하실 수 있습니다. 상세한 안내와 실제 신청은 함께 제공해 드리는 공식 홈페이지 링크를 참고해 주세요.
+                특히 상단의 <strong>'1분 만에 끝나는 내 지원금 찾기'</strong>를 활용하시면 수많은 정보 중 내 조건에 꼭 맞는 혜택만 쏙쏙 골라서 즉시 확인하실 수 있습니다. 상세한 안내와 실제 신청은 함께 제공해 드리는 공식 홈페이지 링크를 참고해 주세요.
               </p>
             </div>
           </div>
           <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-slate-600 font-bold">더 깊이 있는 분석과 꿀팁이 궁금하시다면?</p>
             <Link href="/blog" className="px-6 py-2 bg-slate-900 text-center text-white rounded-xl font-bold hover:bg-slate-800 transition-colors">
-              AI 블로그 바로가기
+              지역 소식·블로그 바로가기
             </Link>
           </div>
         </section>
