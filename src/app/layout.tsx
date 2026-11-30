@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://moa-tips.com"),
   title: "모아팁스 - 정부·수도권 지원금 조회 & 생활 꿀팁·주말 나들이",
   description: "1분 맞춤 정부·지자체 지원금 찾기부터 청년·소상공인·주거 혜택 가이드, 수도권 주말 나들이 정보까지 한눈에 확인하세요.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     title: "모아팁스 - 정부·수도권 지원금 조회 & 생활 꿀팁·주말 나들이",
     description: "1분 맞춤 정부·지자체 지원금 찾기부터 청년·소상공인·주거 혜택 가이드, 수도권 주말 나들이 정보까지 한눈에 확인하세요.",
