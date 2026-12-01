@@ -58,14 +58,14 @@ export default function AboutPage() {
           {/* Section 3 */}
           <section className="bg-white rounded-[32px] p-8 sm:p-10 shadow-sm border border-slate-100 transition-all hover:shadow-md hover:-translate-y-1">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-2xl border border-orange-100">
-                🤖
+              <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl border border-emerald-100">
+                ✍️
               </div>
-              <h2 className="text-2xl font-black text-slate-800">콘텐츠 생성 방식</h2>
+              <h2 className="text-2xl font-black text-slate-800">콘텐츠 작성 및 검증 원칙</h2>
             </div>
             <p className="text-slate-600 text-lg leading-relaxed font-medium">
-              시시각각 변하는 수많은 혜택을 누구보다 빠르게 전달하기 위해 <strong className="text-slate-900 font-black">인공지능(AI) 기술</strong>을 활용하고 있습니다. 
-              수집된 어려운 정책 자료를 AI가 읽기 쉽게 다듬고 요약하여, 한 편의 블로그 글처럼 편안하게 읽으실 수 있도록 돕고 있습니다.
+              단순히 공고문을 그대로 옮겨 적지 않고, <strong className="text-slate-900 font-black">정부·지자체 공식 원문과 세부 지침을 직접 교차 확인</strong>하여 정리합니다.
+              복잡한 지원 자격과 신청 절차를 독자 눈높이에 맞춘 <strong className="text-slate-900 font-black">비교표·체크리스트·자주 묻는 질문(FAQ)</strong>으로 재구성하고, 제도 변경 시 정기적으로 내용을 최신화합니다.
             </p>
           </section>
         </div>

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ type: str
       siteName: "모아팁스",
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   };

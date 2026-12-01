@@ -344,7 +344,8 @@ export default function DetailClient({ itemData, type }: { itemData: ItemData, t
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
 
-            <AdBanner />
+            {/* 애드센스 승인 전까지 상세 페이지 내 빈 광고 박스 숨김 */}
+            {/* <AdBanner /> */}
             <CoupangBanner />
           </div>
         </article>

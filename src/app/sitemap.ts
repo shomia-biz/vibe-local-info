@@ -3,7 +3,6 @@ export const dynamic = 'force-static';
 import { MetadataRoute } from 'next';
 import { getSortedPostsData } from '@/lib/posts';
 import { getSortedGuidesData } from '@/lib/guide';
-import localData from '../../public/data/local-info.json';
 
 const BASE_URL = 'https://moa-tips.com';
 
@@ -43,26 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // 4. Detail Pages (Local Info)
-  const detailRoutes: MetadataRoute.Sitemap = [];
-  const keys = [
-    "events", "benefits", "nationalEvents", "seoulEvents", "kyeonggiEvents", "incheonEvents",
-    "seoulBenefits", "kyeonggiBenefits", "incheonBenefits", "nationalBenefits",
-    "cultureEvents", "seoulCultureEvents", "kyeonggiCultureEvents", "incheonCultureEvents", "nationalCultureEvents",
-    "exhibitionEvents", "seoulExhibitionEvents", "kyeonggiExhibitionEvents", "incheonExhibitionEvents", "nationalExhibitionEvents"
-  ];
-
-  for (const key of keys) {
-    const list = (localData as any)[key] || [];
-    for (const item of list) {
-      detailRoutes.push({
-        url: `${BASE_URL}/detail/${key}/${item.id}/`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.6,
-      });
-    }
-  }
-
-  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...detailRoutes];
+  // /detail/ 요약 페이지는 noindex 처리되어 사이트맵에서 제외하고 핵심 콘텐츠만 제출합니다.
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes];
 }
