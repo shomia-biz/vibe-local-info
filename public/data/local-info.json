@@ -11214,6 +11214,22 @@
   ],
   "kyeonggiBenefits": [
     {
+      "name": "제1형 당뇨병 학생 의료물품 구입비 지원 사업",
+      "category": "혜택",
+      "region": "경기",
+      "startDate": "2026-12-01",
+      "endDate": "상시",
+      "location": "경기도교육청",
+      "target": "청소년, 아동",
+      "summary": "제1형 당뇨병은 완치가 어렵고 평생 치료, 관리하는 난치병으로 주기적인 혈당 체크 및 인슐린 주입이 필요함. 장기적인 치료비 발생으로 인하여 가정 내 경제적 부담 가중 및 학생의 건강권 침해 예방 및 안정적인 학교 생활을 도모하기 위함.",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006330&wlfareInfoReldBztpCd=02",
+      "serviceField": "보건 의료",
+      "supportType": "현금",
+      "targetGroup": "개인",
+      "id": 1778713507280,
+      "updatedAt": "2026-12-01"
+    },
+    {
       "name": "치매 감별검사 본인부담금 지원",
       "category": "혜택",
       "region": "경기",
