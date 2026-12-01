@@ -55,6 +55,39 @@ export function getSortedPostsData(): PostData[] {
   return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+const EVERGREEN_POLICY_KEYWORDS = [
+  '지원', '복지', '혜택', '수당', '감면', '대출', '보증', '환급', '할인',
+  '장려금', '세금', '청약', '바우처', '연금', '면제', '급여', '돌봄', '보육',
+  '통장', '계좌', '패스', '월세', '전세', '주거', '보조금', '창업', '취업',
+  '소상공인', '의료', '건강', '보험', '법률', '장학', '자격증'
+];
+
+// 오래된 단발성 공연·행사 글이나 1,000자 미만 짧은 글을 검색·심사 제외(noindex)로 판별
+export function isNoindexPost(
+  post: Pick<PostData, 'title' | 'date' | 'content' | 'tags' | 'category'>
+): boolean {
+  const contentLength = (post.content || '').trim().length;
+  if (contentLength < 1000) {
+    return true;
+  }
+
+  const searchable = `${post.title || ''} ${post.category || ''} ${(post.tags || []).join(' ')}`;
+  const isEvergreenPolicy = EVERGREEN_POLICY_KEYWORDS.some((kw) => searchable.includes(kw));
+  if (isEvergreenPolicy) {
+    return false;
+  }
+
+  const postTime = Date.parse(post.date || '');
+  if (!isNaN(postTime)) {
+    const daysOld = (Date.now() - postTime) / (1000 * 60 * 60 * 24);
+    if (daysOld > 30) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export function getPostData(slug: string): PostData | null {
   const fullPath = path.join(postsDirectory, `${slug}.md`);
   if (!fs.existsSync(fullPath)) {

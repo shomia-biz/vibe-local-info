@@ -1,4 +1,4 @@
-import { getPostData, getSortedPostsData } from '@/lib/posts';
+import { getPostData, getSortedPostsData, isNoindexPost } from '@/lib/posts';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -27,9 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const match = post.content.match(imgRegex);
   const imageUrl = match ? match[1] : "https://moa-tips.com/images/og-thumbnail.jpg";
 
+  const noindex = isNoindexPost(post);
+
   return {
     title: `${post.title} | 모아팁스`,
     description: post.summary,
+    robots: {
+      index: !noindex,
+      follow: true,
+    },
     alternates: {
       canonical: `https://moa-tips.com/blog/${slug}/`,
     },

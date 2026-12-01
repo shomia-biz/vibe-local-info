@@ -1,7 +1,7 @@
 export const dynamic = 'force-static';
 
 import { MetadataRoute } from 'next';
-import { getSortedPostsData } from '@/lib/posts';
+import { getSortedPostsData, isNoindexPost } from '@/lib/posts';
 import { getSortedGuidesData } from '@/lib/guide';
 
 const BASE_URL = 'https://moa-tips.com';
@@ -33,8 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  // 3. Blog Posts
-  const posts = getSortedPostsData();
+  // 3. Blog Posts (오래된 단발성 공연·짧은 noindex 글 제외)
+  const posts = getSortedPostsData().filter((post) => !isNoindexPost(post));
   const blogRoutes = posts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}/`,
     lastModified: new Date(post.date || new Date()),

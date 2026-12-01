@@ -1,5 +1,32 @@
 const fs = require('fs');
 const path = require('path');
+const matter = require('gray-matter');
+
+const EVERGREEN_POLICY_KEYWORDS = [
+  '지원', '복지', '혜택', '수당', '감면', '대출', '보증', '환급', '할인',
+  '장려금', '세금', '청약', '바우처', '연금', '면제', '급여', '돌봄', '보육',
+  '통장', '계좌', '패스', '월세', '전세', '주거', '보조금', '창업', '취업',
+  '소상공인', '의료', '건강', '보험', '법률', '장학', '자격증'
+];
+
+function isNoindexPost(data, content, postDate) {
+  if (!content || content.trim().length < 1000) {
+    return true;
+  }
+  const tagsText = Array.isArray(data.tags) ? data.tags.join(' ') : String(data.tags || '');
+  const searchable = `${data.title || ''} ${data.category || ''} ${tagsText}`;
+  if (EVERGREEN_POLICY_KEYWORDS.some((kw) => searchable.includes(kw))) {
+    return false;
+  }
+  const postTime = Date.parse(postDate || '');
+  if (!isNaN(postTime)) {
+    const daysOld = (Date.now() - postTime) / (1000 * 60 * 60 * 24);
+    if (daysOld > 30) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function generateSitemap() {
   console.log('🌐 Generating sitemap.xml...');
@@ -29,7 +56,7 @@ function generateSitemap() {
     xml += '  </url>\n';
   });
 
-  // 2. 블로그 포스트 동적 추가
+  // 2. 블로그 포스트 동적 추가 (오래된 단발성 공연 및 1,000자 미만 짧은 글 자동 제외)
   const postsDir = path.join(process.cwd(), 'src/content/posts');
   if (fs.existsSync(postsDir)) {
     const files = fs.readdirSync(postsDir).filter(file => file.endsWith('.md'));
@@ -50,6 +77,19 @@ function generateSitemap() {
         } catch (e) {
           // 기본값 유지
         }
+      }
+
+      try {
+        const raw = fs.readFileSync(postPath, 'utf8');
+        const { data, content } = matter(raw);
+        const frontmatterDate = data.date instanceof Date
+          ? data.date.toISOString().split('T')[0]
+          : String(data.date || postDate);
+        if (isNoindexPost(data, content, frontmatterDate)) {
+          return;
+        }
+      } catch (e) {
+        return;
       }
 
       xml += '  <url>\n';
