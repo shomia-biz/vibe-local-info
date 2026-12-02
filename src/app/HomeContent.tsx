@@ -32,17 +32,32 @@ interface BenefitItem extends BaseInfo {
   region?: string;
 }
 
+const normalizeDateStr = (dateStr?: string | null) => {
+  if (!dateStr) return '';
+  const trimmed = String(dateStr).trim();
+  if (trimmed === '상시') return '상시';
+  const match = trimmed.match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+  if (!match) return trimmed;
+  const [, y, m, d] = match;
+  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+};
+
+const formatKstDateStr = (date: Date) => {
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().split('T')[0];
+};
+
 const getDdayInfo = (endDateStr: string, mounted: boolean) => {
-  if (!endDateStr || endDateStr === '상시') return { text: '상시', isDday: false };
-  const end = new Date(endDateStr);
-  end.setHours(23, 59, 59, 999);
-  const now = mounted ? new Date() : new Date('2026-06-24T00:00:00Z');
+  const normalized = normalizeDateStr(endDateStr);
+  if (!normalized || normalized === '상시') return { text: '상시', isDday: false };
+  const end = new Date(`${normalized}T23:59:59+09:00`);
+  const now = mounted ? new Date() : new Date('2026-12-02T00:00:00+09:00');
   const diffTime = end.getTime() - now.getTime();
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
   if (diffDays < 0) return { text: '마감', isDday: false };
   if (diffDays <= 10) return { text: `D-${diffDays}`, isDday: true };
-  return { text: endDateStr, isDday: false };
+  return { text: normalized, isDday: false };
 };
 
 interface LocalData {
@@ -104,7 +119,9 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
       const savedTimeTab = sessionStorage.getItem('moatips_timeTab');
       const savedCategory = sessionStorage.getItem('moatips_category');
       if (savedRegion) setSelectedRegion(savedRegion);
-      if (savedTimeTab) setTimeTab(savedTimeTab);
+      if (savedTimeTab && ['all', 'thisWeek', 'upcoming'].includes(savedTimeTab)) {
+        setTimeTab(savedTimeTab);
+      }
       if (savedCategory) setSelectedCategory(savedCategory);
       setIsLoaded(true);
     }
@@ -281,13 +298,14 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
   };
 
 
-  // 오전 1시 기준 오늘 날짜 계산
+  // 한국 시간(KST) 오전 1시 기준 오늘 날짜 계산
   const getMoatipsToday = () => {
     const now = new Date();
-    if (now.getHours() < 1) {
-      now.setDate(now.getDate() - 1);
+    const kstNow = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    if (kstNow.getUTCHours() < 1) {
+      kstNow.setUTCDate(kstNow.getUTCDate() - 1);
     }
-    return now;
+    return new Date(kstNow.getTime() - 9 * 60 * 60 * 1000);
   };
 
   const [mounted, setMounted] = useState(false);
@@ -295,20 +313,18 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
     setMounted(true);
   }, []);
 
-  // SSR 시에는 고정된 날짜(서버 렌더링 시점의 UTC 등)를 사용하여 Hydration 에러 방지
-  // 클라이언트 사이드 마운트 완료 후에 실제 로컬 시간을 사용
-  const today = mounted ? getMoatipsToday() : new Date('2026-06-24T00:00:00Z');
-  const currentDateStr = today.toISOString().split('T')[0];
+  // SSR 시에는 고정된 기준 날짜로 Hydration 에러를 방지하고, 마운트 직후 실제 한국 시간(KST)을 적용합니다.
+  const today = mounted ? getMoatipsToday() : new Date('2026-12-02T00:00:00+09:00');
+  const currentDateStr = formatKstDateStr(today);
 
-  // 이번 주 일요일 계산
-  const thisSunday = new Date(today);
-  thisSunday.setDate(today.getDate() + (0 - today.getDay() + 7) % 7);
-  const thisSundayStr = thisSunday.toISOString().split('T')[0];
+  // 한국 시간(KST) 기준 이번 주 일요일 및 다음 주 월요일 계산
+  const kstTodayForDay = new Date(today.getTime() + 9 * 60 * 60 * 1000);
+  const daysUntilSunday = (7 - kstTodayForDay.getUTCDay()) % 7;
+  const thisSunday = new Date(today.getTime() + daysUntilSunday * 24 * 60 * 60 * 1000);
+  const thisSundayStr = formatKstDateStr(thisSunday);
 
-  // 다음 주 월요일 계산
-  const nextMonday = new Date(thisSunday);
-  nextMonday.setDate(thisSunday.getDate() + 1);
-  const nextMondayStr = nextMonday.toISOString().split('T')[0];
+  const nextMonday = new Date(thisSunday.getTime() + 24 * 60 * 60 * 1000);
+  const nextMondayStr = formatKstDateStr(nextMonday);
 
   const currentDate = today.toLocaleDateString('ko-KR', {
     year: 'numeric',
@@ -448,49 +464,59 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
   }
 
   // 새로운 정보 개수 계산 (오늘~7일 이내 시작하는 행사)
-  const sevenDaysLater = new Date(today);
-  sevenDaysLater.setDate(today.getDate() + 7);
-  const sevenDaysLaterStr = sevenDaysLater.toISOString().split('T')[0];
+  const sevenDaysLater = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const sevenDaysLaterStr = formatKstDateStr(sevenDaysLater);
 
   const newInfoCount = allEvents.filter(event =>
     event.startDate >= currentDateStr && event.startDate <= sevenDaysLaterStr
   ).length;
 
-  // 필터링 로직
+  const isEventExpired = (event: { startDate?: string; endDate?: string }) => {
+    const endStr = normalizeDateStr(event.endDate || event.startDate);
+    if (!endStr) return true;
+    if (endStr === '상시') return false;
+    return endStr < currentDateStr;
+  };
+
+  // 필터링 로직 (종료된 행사는 모든 탭에서 자동 숨김)
   const filteredEvents = allEvents.filter(event => {
+    if (isEventExpired(event)) return false;
+
     const regionMatch = selectedRegion === '전체' || event.region === selectedRegion;
     const categoryMatch = selectedCategory === '전체' || event.category === selectedCategory;
 
     if (!regionMatch || !categoryMatch) return false;
 
+    const startStr = normalizeDateStr(event.startDate);
+    const endStr = normalizeDateStr(event.endDate || event.startDate);
+
     if (timeTab === 'all') {
       return true;
     }
-    if (timeTab === 'past') {
-      return event.endDate < currentDateStr;
-    }
     if (timeTab === 'upcoming') {
-      return event.startDate >= nextMondayStr;
+      return startStr !== '상시' && startStr >= nextMondayStr;
     }
-    // 이번 주 행사 (오늘 ~ 이번주 일요일까지 진행 중인 것)
-    const isDuringThisWeek = event.startDate <= thisSundayStr && event.endDate >= currentDateStr;
+    // 이번 주 행사 (오늘 ~ 이번주 일요일까지 진행 중인 것, 상시 포함)
+    const isDuringThisWeek = endStr === '상시' || (startStr <= thisSundayStr && endStr >= currentDateStr);
     return isDuringThisWeek;
   }).sort((a, b) => {
     // 1. 기간이 '이번주(thisWeek)'일 때는 최근 등록된 최신글(등록일/ID 기준)을 먼저 노출
     if (timeTab === 'thisWeek') {
-      const dateA = a.updatedAt || a.startDate || '';
-      const dateB = b.updatedAt || b.startDate || '';
+      const dateA = a.updatedAt || normalizeDateStr(a.startDate) || '';
+      const dateB = b.updatedAt || normalizeDateStr(b.startDate) || '';
       if (dateA !== dateB) {
         return dateB.localeCompare(dateA); // 최근 등록일/시작일 내림차순 (최신순)
       }
       return Number(b.id || 0) - Number(a.id || 0); // 최신 등록 ID 내림차순
     }
 
-    // 그 외(전체, 진행 예정, 지난 행사 등)는 시작일 기준 오름차순 유지
-    if (a.startDate !== b.startDate) {
-      return a.startDate.localeCompare(b.startDate);
+    // '전체' 및 '진행 예정'은 시작일이 가까운 순(상시는 뒤로)으로 정렬
+    const startA = normalizeDateStr(a.startDate) === '상시' ? '9999-12-31' : normalizeDateStr(a.startDate);
+    const startB = normalizeDateStr(b.startDate) === '상시' ? '9999-12-31' : normalizeDateStr(b.startDate);
+    if (startA !== startB) {
+      return startA.localeCompare(startB);
     }
-    return 0;
+    return Number(b.id || 0) - Number(a.id || 0);
   });
 
   // 페이지네이션 로직 (행사/축제 한정)
@@ -556,9 +582,9 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
-            ...(localDataState.events || []).map(createEventSchema),
-            ...(localDataState.cultureEvents || []).map(createEventSchema),
-            ...(localDataState.exhibitionEvents || []).map(createEventSchema),
+            ...(localDataState.events || []).filter(e => !isEventExpired(e)).map(createEventSchema),
+            ...(localDataState.cultureEvents || []).filter(e => !isEventExpired(e)).map(createEventSchema),
+            ...(localDataState.exhibitionEvents || []).filter(e => !isEventExpired(e)).map(createEventSchema),
             ...(localDataState.benefits || []).map(benefit => ({
               "@context": "https://schema.org",
               "@type": "GovernmentService",
@@ -1225,8 +1251,7 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                       {[
                         { id: 'all', label: '전체' },
                         { id: 'thisWeek', label: '이번 주' },
-                        { id: 'upcoming', label: '진행 예정' },
-                        { id: 'past', label: '지난 행사' }
+                        { id: 'upcoming', label: '진행 예정' }
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -1272,11 +1297,7 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                     <span className="bg-indigo-50 text-indigo-600 text-[10px] font-black px-2.5 py-1 rounded-md">
                       {event.category || '행사'}
                     </span>
-                    {event.endDate < currentDateStr ? (
-                      <span className="bg-slate-400 text-white text-[10px] font-black px-2.5 py-1 rounded-md">
-                        종료
-                      </span>
-                    ) : event.startDate >= nextMondayStr ? (
+                    {normalizeDateStr(event.startDate) !== '상시' && normalizeDateStr(event.startDate) >= nextMondayStr ? (
                       <span className="bg-amber-500 text-white text-[10px] font-black px-2.5 py-1 rounded-md">
                         예정
                       </span>
