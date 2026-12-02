@@ -1,4 +1,5 @@
 import { getPostData, getSortedPostsData, getActivePostsData, isNoindexPost, isExpiredPost } from '@/lib/posts';
+import { getSortedGuidesData } from '@/lib/guide';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -352,6 +353,51 @@ export default async function PostPage({ params }: Props) {
             })()}
           </div>
         </div>
+
+        {/* 유용한 정보 Hub 핵심 가이드 추천 (체류 시간 및 심층 탐색 연결) */}
+        {(() => {
+          const topGuides = getSortedGuidesData().slice(0, 3);
+          if (topGuides.length === 0) return null;
+          return (
+            <div className="mt-12 pt-8 border-t border-slate-200">
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+                  💡 놓치면 아까운 핵심 지원금·절세 가이드
+                </h3>
+                <Link
+                  href="/guide"
+                  className="text-sm font-extrabold text-cyan-600 hover:text-cyan-700 whitespace-nowrap"
+                >
+                  전체 보기 →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {topGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/guide/${guide.slug}`}
+                    className="group flex flex-col bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 relative aspect-[4/3] border border-slate-100"
+                  >
+                    <img
+                      src={guide.thumbnail || 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'}
+                      alt={guide.title}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+                    <div className="absolute inset-0 p-4 flex flex-col justify-end">
+                      <span className="text-yellow-400 text-[11px] font-bold mb-1">
+                        {guide.category}
+                      </span>
+                      <h4 className="text-sm sm:text-base font-black text-white leading-snug line-clamp-2 group-hover:text-yellow-200 transition-colors">
+                        {guide.title}
+                      </h4>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
       </article>
     </main>

@@ -102,8 +102,25 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
   const [diagnosisSupportType, setDiagnosisSupportType] = useState('전체');
   const [diagnosisTargetGroup, setDiagnosisTargetGroup] = useState('전체');
   const [isDiagnosisActive, setIsDiagnosisActive] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [currentBlogPage, setCurrentBlogPage] = useState(1);
   const [currentGuidePage, setCurrentGuidePage] = useState(1);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchesSearch = (...fields: Array<string | string[] | undefined | null>) => {
+    if (!normalizedQuery) return true;
+    return fields.some((field) => {
+      if (Array.isArray(field)) return field.some((v) => String(v || '').toLowerCase().includes(normalizedQuery));
+      return String(field || '').toLowerCase().includes(normalizedQuery);
+    });
+  };
+  const handleSearchUpdate = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+    setCurrentBenefitPage(1);
+    setCurrentBlogPage(1);
+    setCurrentGuidePage(1);
+  };
 
 
   // 날씨 상태
@@ -410,16 +427,21 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
       return false;
     }
 
+    if (!matchesSearch(benefit.name, benefit.summary, benefit.serviceField, benefit.supportType, benefit.targetGroup, benefit.region, benefit.location)) {
+      return false;
+    }
+
+    const regionMatch = selectedRegion === '전체' || benefit.region === '전국' || benefit.region === selectedRegion;
+    if (!regionMatch) return false;
+
     if (isDiagnosisActive) {
       const matchServiceField = diagnosisServiceField === '전체' || benefit.serviceField === diagnosisServiceField;
       const matchSupportType = diagnosisSupportType === '전체' || benefit.supportType === diagnosisSupportType;
       const matchTargetGroup = diagnosisTargetGroup === '전체' || benefit.targetGroup === diagnosisTargetGroup;
 
       return matchServiceField && matchSupportType && matchTargetGroup;
-    } else {
-      // 기존 로직
-      return selectedRegion === '전체' || benefit.region === '전국' || benefit.region === selectedRegion;
     }
+    return true;
   }).sort((a, b) => {
     // 1. 마감일(endDate) 기준 오름차순 (가장 임박한 순)
     // 상시이거나 마감일이 없는 경우는 맨 뒤로
@@ -481,6 +503,10 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
   // 필터링 로직 (종료된 행사는 모든 탭에서 자동 숨김)
   const filteredEvents = allEvents.filter(event => {
     if (isEventExpired(event)) return false;
+
+    if (!matchesSearch(event.name, event.summary, event.category, event.region, event.location)) {
+      return false;
+    }
 
     const regionMatch = selectedRegion === '전체' || event.region === selectedRegion;
     const categoryMatch = selectedCategory === '전체' || event.category === selectedCategory;
@@ -606,10 +632,79 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-3 tracking-tight leading-tight break-keep">
             정부·수도권 지원금 혜택부터<br className="sm:hidden" /> 생활 꿀팁·주말 나들이까지,<br className="hidden sm:block" /> <span className="text-cyan-500">모아팁스</span>
           </h1>
-          <p className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto font-medium break-keep">
+          <p className="text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto font-medium break-keep mb-6">
             1분 맞춤 지원금 자가진단부터 꼭 챙겨야 할 생활 가이드,<br />
             서울·경기·인천 주말 나들이 정보까지 한곳에서 확인해 보세요.
           </p>
+
+          {/* 통합 키워드 검색창 + 원클릭 인기 키워드 칩 */}
+          <div className="max-w-2xl mx-auto mt-2 mb-2">
+            <div className="relative flex items-center bg-white rounded-full shadow-md shadow-cyan-100/60 border border-slate-200 focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-200 transition-all px-4 sm:px-5 py-2">
+              <span className="text-lg sm:text-xl text-slate-400 mr-2.5 select-none">🔍</span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => handleSearchUpdate(e.target.value)}
+                placeholder="찾으시는 지원금, 연말정산, 지역, 축제를 검색해 보세요"
+                aria-label="지원금 및 생활 가이드 통합 검색"
+                className="w-full py-1.5 text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-medium bg-transparent outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => handleSearchUpdate('')}
+                  className="ml-2 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-extrabold transition-colors shrink-0"
+                >
+                  초기화 ✕
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 mt-3">
+              <span className="text-xs font-bold text-slate-400 mr-1">인기 검색:</span>
+              {['청년월세', '에너지바우처', 'K-패스', '연말정산', '전세보증보험', '근로장려금'].map((kw) => (
+                <button
+                  key={kw}
+                  type="button"
+                  onClick={() => handleSearchUpdate(searchQuery === kw ? '' : kw)}
+                  className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all border ${
+                    searchQuery === kw
+                      ? 'bg-cyan-500 text-white border-cyan-500 shadow-sm'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-cyan-300 hover:text-cyan-600'
+                  }`}
+                >
+                  #{kw}
+                </button>
+              ))}
+            </div>
+
+            {normalizedQuery && (
+              <div className="mt-4 p-3 bg-cyan-50/80 border border-cyan-200/80 rounded-2xl flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold text-slate-700">
+                <span className="text-cyan-800 font-black">"{searchQuery}" 검색 결과 바로가기:</span>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('guide-hub')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-3 py-1 rounded-full bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-100 transition-colors"
+                >
+                  💡 가이드 {guidePosts.filter((g) => matchesSearch(g.title, g.summary, g.category)).length}건
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('benefits')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-3 py-1 rounded-full bg-white border border-teal-200 text-teal-700 hover:bg-teal-100 transition-colors"
+                >
+                  🎁 지원금 {filteredBenefits.length}건
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-3 py-1 rounded-full bg-white border border-amber-200 text-amber-700 hover:bg-amber-100 transition-colors"
+                >
+                  🎈 나들이 {filteredEvents.length}건
+                </button>
+              </div>
+            )}
+          </div>
         </section>
 
         <div className="space-y-3">
@@ -708,8 +803,8 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
               const activeBlogPosts = [...blogPosts]
                 .filter((post) => {
                   const endStr = normalizeDateStr(post.endDate);
-                  if (!endStr || endStr === '상시') return true;
-                  return endStr >= currentDateStr;
+                  if (endStr && endStr !== '상시' && endStr < currentDateStr) return false;
+                  return matchesSearch(post.title, post.summary, post.category, post.tags);
                 })
                 .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
               const totalBlogPages = Math.ceil(activeBlogPosts.length / 3) || 1;
@@ -835,18 +930,36 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
           </div>
 
           {/* 3층: 유용한 정보 Hub (핵심 생활·지원금 가이드) */}
-          {guidePosts.length > 0 && (
-            <div className="mt-8 mb-4">
-              <div className="flex items-center justify-between mb-4">
+          {guidePosts.length > 0 && (() => {
+            const filteredGuides = [...guidePosts]
+              .filter((guide) => matchesSearch(guide.title, guide.summary, guide.category))
+              .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            const totalGuidePages = Math.ceil(filteredGuides.length / 3) || 1;
+            const safeGuidePage = Math.min(currentGuidePage, totalGuidePages);
+
+            return (
+            <div id="guide-hub" className="mt-8 mb-4 scroll-mt-20">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
                   <span>💡</span> 유용한 정보 Hub
                 </h2>
+                <Link
+                  href="/guide"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-cyan-400 text-slate-700 hover:text-cyan-600 text-xs sm:text-sm font-extrabold shadow-sm transition-all"
+                >
+                  <span>분야별 가이드 전체 보기 ({guidePosts.length}편)</span>
+                  <span>→</span>
+                </Link>
               </div>
               
+              {filteredGuides.length === 0 ? (
+                <div className="text-center py-10 bg-white rounded-3xl border border-slate-100 text-slate-500 font-medium">
+                  "{searchQuery}"와 일치하는 가이드가 없습니다. 다른 키워드로 검색해 보세요.
+                </div>
+              ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {guidePosts
-                  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-                  .slice((currentGuidePage - 1) * 3, currentGuidePage * 3)
+                {filteredGuides
+                  .slice((safeGuidePage - 1) * 3, safeGuidePage * 3)
                   .map((guide) => (
                     <Link 
                       key={guide.slug} 
@@ -883,29 +996,30 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                     </Link>
                   ))}
               </div>
+              )}
 
               {/* 가이드 페이징 */}
-              {guidePosts.length > 3 && (
+              {filteredGuides.length > 3 && (
                 <div className="flex justify-center items-center gap-2 mt-8">
                   <button
                     onClick={() => setCurrentGuidePage(prev => Math.max(1, prev - 1))}
-                    disabled={currentGuidePage === 1}
+                    disabled={safeGuidePage === 1}
                     className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
                   >
                     &larr;
                   </button>
                   {(() => {
-                    const totalPages = Math.ceil(guidePosts.length / 3) || 1;
+                    const totalPages = totalGuidePages;
                     const pages = [];
                     if (totalPages <= 5) {
                       for (let i = 1; i <= totalPages; i++) pages.push(i);
                     } else {
-                      if (currentGuidePage <= 3) {
+                      if (safeGuidePage <= 3) {
                         pages.push(1, 2, 3, 4, '...', totalPages);
-                      } else if (currentGuidePage >= totalPages - 2) {
+                      } else if (safeGuidePage >= totalPages - 2) {
                         pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
                       } else {
-                        pages.push(1, '...', currentGuidePage - 1, currentGuidePage, currentGuidePage + 1, '...', totalPages);
+                        pages.push(1, '...', safeGuidePage - 1, safeGuidePage, safeGuidePage + 1, '...', totalPages);
                       }
                     }
 
@@ -916,7 +1030,7 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                         <button
                           key={`guide-page-${p}`}
                           onClick={() => setCurrentGuidePage(p as number)}
-                          className={`w-10 h-10 flex items-center justify-center rounded-full font-bold transition-colors shadow-sm ${currentGuidePage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                          className={`w-10 h-10 flex items-center justify-center rounded-full font-bold transition-colors shadow-sm ${safeGuidePage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
                         >
                           {p}
                         </button>
@@ -924,8 +1038,8 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                     ));
                   })()}
                   <button
-                    onClick={() => setCurrentGuidePage(prev => Math.min(Math.ceil(guidePosts.length / 3), prev + 1))}
-                    disabled={currentGuidePage >= Math.ceil(guidePosts.length / 3)}
+                    onClick={() => setCurrentGuidePage(prev => Math.min(totalGuidePages, prev + 1))}
+                    disabled={safeGuidePage >= totalGuidePages}
                     className="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 font-bold hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-sm"
                   >
                     &rarr;
@@ -933,7 +1047,8 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                 </div>
               )}
             </div>
-          )}
+            );
+          })()}
         </div>
 
         {/* 지원금/혜택 정보 */}
@@ -949,23 +1064,46 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
               </span>
             </div>
 
-            {isDiagnosisActive && (
-              <button
-                onClick={() => { setIsDiagnosisActive(false); setCurrentBenefitPage(1); }}
-                className="text-sm font-bold text-slate-500 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg transition-colors"
-              >
-                전체 목록 보기 ↺
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              {/* 지원금 섹션 전용 지역 선택 버튼 */}
+              <div className="flex items-center">
+                <div className="bg-teal-600 text-white px-3 py-2 rounded-l-lg font-bold text-xs sm:text-sm text-center">
+                  지역
+                </div>
+                <div className="flex bg-white border border-teal-600 rounded-r-lg overflow-hidden">
+                  {['전체', '서울', '경기', '인천'].map((region) => (
+                    <button
+                      key={`benefit-region-${region}`}
+                      onClick={() => { setSelectedRegion(region); fetchFreshData(); setCurrentPage(1); setCurrentBenefitPage(1); }}
+                      className={`px-3 sm:px-4 py-2 font-bold text-xs sm:text-sm transition-all border-l first:border-l-0 border-slate-100 ${selectedRegion === region
+                        ? 'bg-teal-700 text-white'
+                        : 'bg-white text-slate-500 hover:bg-slate-50'
+                        }`}
+                    >
+                      {region}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {(isDiagnosisActive || normalizedQuery) && (
+                <button
+                  onClick={() => { setIsDiagnosisActive(false); setSearchQuery(''); setCurrentBenefitPage(1); }}
+                  className="text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg transition-colors"
+                >
+                  전체 목록 보기 ↺
+                </button>
+              )}
+            </div>
           </div>
 
           {filteredBenefits.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-3xl border border-slate-100 shadow-sm">
               <span className="text-5xl mb-4 block">😢</span>
               <h3 className="text-xl font-bold text-slate-700 mb-2">조건에 딱 맞는 혜택을 찾지 못했어요</h3>
-              <p className="text-slate-500 mb-6 font-medium">다른 조건으로 다시 검색하거나 전체 목록을 확인해보세요.</p>
+              <p className="text-slate-500 mb-6 font-medium">다른 조건이나 키워드로 다시 검색하거나 전체 목록을 확인해보세요.</p>
               <button
-                onClick={() => { setIsDiagnosisActive(false); setCurrentBenefitPage(1); }}
+                onClick={() => { setIsDiagnosisActive(false); setSearchQuery(''); setCurrentBenefitPage(1); }}
                 className="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-bold rounded-xl transition-colors shadow-lg shadow-cyan-100"
               >
                 전체 혜택 목록 보기
