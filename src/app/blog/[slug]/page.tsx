@@ -1,4 +1,4 @@
-import { getPostData, getSortedPostsData, isNoindexPost } from '@/lib/posts';
+import { getPostData, getSortedPostsData, getActivePostsData, isNoindexPost, isExpiredPost } from '@/lib/posts';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -129,6 +129,13 @@ export default async function PostPage({ params }: Props) {
     }
   }
 
+  // URL 내 &amp; 문자열이 포함된 기존 데이터를 정상 링크로 복구
+  if (sourceLink) {
+    sourceLink = sourceLink.replace(/&amp;/g, '&').trim();
+  }
+
+  const isExpired = isExpiredPost(post);
+
   return (
     <main className="min-h-screen bg-[#FFFBF7] py-16">
       {/* 구조화 데이터: BlogPosting & BreadcrumbList */}
@@ -174,6 +181,45 @@ export default async function PostPage({ params }: Props) {
               <span className="text-sm">최종 업데이트: {post.date}</span>
             </div>
           </header>
+
+          {/* 종료된 행사·모집 안내 배너 (구 링크 접속자 안내 및 최신 목록 이동 유도) */}
+          {isExpired && (
+            <div className="mb-8 p-4 sm:p-5 bg-slate-100 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-extrabold text-slate-600 mb-0.5">⏰ 종료된 일정 안내</p>
+                <p className="text-sm font-bold text-slate-700 break-keep">
+                  이 글의 행사·모집 기간이 종료되었습니다. 현재 참여 가능한 최신 지원금과 소식을 확인해 보세요.
+                </p>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center justify-center px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold rounded-xl transition-all shrink-0 whitespace-nowrap"
+              >
+                진행 중인 소식 보기 →
+              </Link>
+            </div>
+          )}
+
+          {/* 공식 공고 확인·신청 바로가기 (원문 링크가 있을 때 본문 상단에 바로 노출) */}
+          {sourceLink && (
+            <div className="mb-8 p-4 sm:p-5 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200/80 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-extrabold text-orange-600 mb-0.5">공식 안내 및 온라인 접수</p>
+                <p className="text-sm font-bold text-slate-800 break-keep">
+                  세부 모집 일정·제출 서류 확인 및 신청은 공식 페이지에서 바로 진행할 수 있습니다.
+                </p>
+              </div>
+              <a
+                href={sourceLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-extrabold rounded-xl shadow-sm transition-all shrink-0 whitespace-nowrap"
+              >
+                <span>공식 신청·조회 바로가기</span>
+                <span>→</span>
+              </a>
+            </div>
+          )}
 
           {/* 본문 상단 광고 (타이틀 바로 아래) - 임시 숨김 처리 */}
           {/* <div className="mb-8">
@@ -286,7 +332,7 @@ export default async function PostPage({ params }: Props) {
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-6">최신 글 함께 보기</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {(() => {
-              const recentPosts = getSortedPostsData()
+              const recentPosts = getActivePostsData()
                 .filter(p => p.slug !== slug)
                 .slice(0, 3);
               

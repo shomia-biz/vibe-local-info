@@ -704,15 +704,26 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
             </section>
 
             {/* 최신 지원금·지역 소식 블로그 */}
+            {(() => {
+              const activeBlogPosts = [...blogPosts]
+                .filter((post) => {
+                  const endStr = normalizeDateStr(post.endDate);
+                  if (!endStr || endStr === '상시') return true;
+                  return endStr >= currentDateStr;
+                })
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+              const totalBlogPages = Math.ceil(activeBlogPosts.length / 3) || 1;
+              const safeBlogPage = Math.min(currentBlogPage, totalBlogPages);
+
+              return (
             <section className="w-full lg:w-1/2 bg-white border border-slate-200 rounded-[32px] p-5 shadow-sm flex flex-col min-h-[220px]">
               <div>
                 <h2 className="text-xl font-black text-teal-800 mb-2">
                   놓치면 손해! 꼭 챙겨야 할 지원금·지역 소식 🎁
                 </h2>
                 <div className="flex flex-col gap-1.5">
-                  {blogPosts
-                    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-                    .slice((currentBlogPage - 1) * 3, currentBlogPage * 3)
+                  {activeBlogPosts
+                    .slice((safeBlogPage - 1) * 3, safeBlogPage * 3)
                     .map((post) => (
                       <Link href={`/blog/${post.slug}`} key={post.slug} className="block group">
                         <div className="bg-white rounded-xl shadow-sm border border-slate-100 px-3 pt-1.5 pb-1 hover:border-cyan-200 hover:shadow-md transition-all duration-300 flex flex-col relative">
@@ -743,24 +754,24 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
               <div className="flex justify-center items-center gap-1 sm:gap-2 mt-2 pt-2">
                 <button
                   onClick={() => setCurrentBlogPage(prev => Math.max(1, prev - 1))}
-                  disabled={currentBlogPage === 1}
+                  disabled={safeBlogPage === 1}
                   className="px-3 py-1.5 rounded-full border border-slate-100 text-[12px] font-bold text-slate-400 hover:text-slate-600 hover:bg-slate-50 disabled:opacity-30 flex items-center gap-1"
                 >
                   <span>&larr;</span> 이전
                 </button>
 
                 {(() => {
-                  const totalPages = Math.ceil(blogPosts.length / 3) || 1;
+                  const totalPages = totalBlogPages;
                   const pages = [];
                   if (totalPages <= 5) {
                     for (let i = 1; i <= totalPages; i++) pages.push(i);
                   } else {
-                    if (currentBlogPage <= 3) {
+                    if (safeBlogPage <= 3) {
                       pages.push(1, 2, 3, 4, '...', totalPages);
-                    } else if (currentBlogPage >= totalPages - 2) {
+                    } else if (safeBlogPage >= totalPages - 2) {
                       pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
                     } else {
-                      pages.push(1, '...', currentBlogPage - 1, currentBlogPage, currentBlogPage + 1, '...', totalPages);
+                      pages.push(1, '...', safeBlogPage - 1, safeBlogPage, safeBlogPage + 1, '...', totalPages);
                     }
                   }
 
@@ -771,7 +782,7 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                       <button
                         key={`page-${p}`}
                         onClick={() => setCurrentBlogPage(p as number)}
-                        className={`w-7 h-7 flex items-center justify-center rounded-full text-[12px] font-bold transition-colors ${currentBlogPage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-100 text-slate-500 hover:bg-slate-50'}`}
+                        className={`w-7 h-7 flex items-center justify-center rounded-full text-[12px] font-bold transition-colors ${safeBlogPage === p ? 'bg-[#00D0C0] text-white border-transparent' : 'bg-white border border-slate-100 text-slate-500 hover:bg-slate-50'}`}
                       >
                         {p}
                       </button>
@@ -780,14 +791,16 @@ export default function HomeContent({ blogPosts = [], guidePosts = [] }: { blogP
                 })()}
 
                 <button
-                  onClick={() => setCurrentBlogPage(prev => Math.min(Math.ceil(blogPosts.length / 3), prev + 1))}
-                  disabled={currentBlogPage >= Math.ceil(blogPosts.length / 3)}
+                  onClick={() => setCurrentBlogPage(prev => Math.min(totalBlogPages, prev + 1))}
+                  disabled={safeBlogPage >= totalBlogPages}
                   className="px-3 py-1.5 rounded-full border border-slate-100 text-[12px] font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-30 flex items-center gap-1"
                 >
                   다음 <span>&rarr;</span>
                 </button>
               </div>
             </section>
+              );
+            })()}
           </div>
 
           {/* 2층: 메인 카테고리 대형 버튼 2개 (A안 메인: 지원금·혜택 / B안 서브: 주말 나들이·행사) */}

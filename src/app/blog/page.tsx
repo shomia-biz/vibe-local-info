@@ -1,4 +1,4 @@
-import { getSortedPostsData } from '@/lib/posts';
+import { getActivePostsData } from '@/lib/posts';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getSortedPostsData();
+  const posts = getActivePostsData();
 
   return (
     <main className="min-h-screen bg-[#FFFBF7] py-16">

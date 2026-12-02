@@ -9,10 +9,51 @@ const EVERGREEN_POLICY_KEYWORDS = [
   '소상공인', '의료', '건강', '보험', '법률', '장학', '자격증'
 ];
 
+function normalizeEndDateValue(raw) {
+  if (!raw) return '';
+  if (raw instanceof Date) return raw.toISOString().split('T')[0];
+  const text = String(raw).trim();
+  if (!text) return '';
+  if (text.includes('상시') || text.includes('소진')) return '상시';
+
+  const dates = [];
+  let lastYear = '';
+  const fullRegex = /(\d{4})\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})\s*일?/g;
+  let match;
+  while ((match = fullRegex.exec(text)) !== null) {
+    lastYear = match[1];
+    dates.push(`${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`);
+  }
+  if (lastYear) {
+    const remainingText = text.replace(fullRegex, ' ');
+    const partialRegex = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+    let pMatch;
+    while ((pMatch = partialRegex.exec(remainingText)) !== null) {
+      const candidate = `${lastYear}-${pMatch[1].padStart(2, '0')}-${pMatch[2].padStart(2, '0')}`;
+      if (!dates.includes(candidate)) dates.push(candidate);
+    }
+  }
+  return dates.length > 0 ? dates.sort()[dates.length - 1] : '';
+}
+
 function isNoindexPost(data, content, postDate) {
   if (!content || content.trim().length < 1000) {
     return true;
   }
+
+  const kstTodayStr = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0];
+  let endDate = normalizeEndDateValue(data.endDate);
+  if (!endDate) {
+    const rowMatch = content.match(/\|\s*\*\*?(?:신청\s*기간|행사\s*기간|신청·진행\s*기간|진행\s*기간|모집\s*기간)[^|]*\*\*?\s*\|\s*([^|\r\n]+)/i);
+    if (rowMatch) endDate = normalizeEndDateValue(rowMatch[1]);
+  }
+  if (endDate === '상시') {
+    return false;
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
+    return endDate < kstTodayStr;
+  }
+
   const tagsText = Array.isArray(data.tags) ? data.tags.join(' ') : String(data.tags || '');
   const searchable = `${data.title || ''} ${data.category || ''} ${tagsText}`;
   if (EVERGREEN_POLICY_KEYWORDS.some((kw) => searchable.includes(kw))) {

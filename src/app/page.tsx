@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import HomeContentWrapper from './HomeContentWrapper';
-import { getSortedPostsData } from '@/lib/posts';
+import { getActivePostsData } from '@/lib/posts';
 import { getSortedGuidesData } from '@/lib/guide';
 
 export const metadata: Metadata = {
@@ -10,11 +10,12 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const allPosts = getSortedPostsData();
+  const allPosts = getActivePostsData();
   const blogPosts = allPosts.map(post => ({
     slug: post.slug,
     title: post.title,
     date: post.date,
+    endDate: post.endDate || '',
     category: post.category || '새소식',
     tags: post.tags || [],
     summary: post.summary || '',
