@@ -3757,6 +3757,23 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "[갤러리 그라프] 유희의 시학(The Poetics of Play) 다미앙 카반, 주진스",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-04",
+      "endDate": "2027-02-10",
+      "location": "갤러리 그라프 전시실",
+      "target": "누구나",
+      "summary": "다미앙 카반, 주진스 작가의 전시 '유희의 시학(The Poetics of Play)'",
+      "link": "https://ggrappe.com/exhibitions/?bmode=view&idx=175956954&back_url=Lw%3D%3D&t=board&page=1",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://cdn.imweb.me/thumbnail/20261125/68779b2bd37a6.png",
+      "id": 1778713507286,
+      "updatedAt": "2026-12-03"
+    },
+    {
       "name": "[아마도예술공간] 정정화 개인전 《유령이 삼켜버린 편지를 찾아서 Ⅱ》",
       "category": "전시",
       "region": "서울",
@@ -5288,6 +5305,39 @@
   ],
   "nationalExhibitionEvents": [],
   "seoulEvents": [
+    {
+      "name": "[용산문화재단] 해설이 있는 탱고와 반도네온의 선율",
+      "category": "행사",
+      "region": "서울",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "용산아트홀 대극장 미르",
+      "target": "초등학생 이상",
+      "summary": "용산문화재단에서 주관하는 해설이 있는 탱고와 반도네온의 선율 콘서트 행사입니다.",
+      "link": "https://yongsanculture.or.kr/site/main/performance/PERFORMANCE/view/239",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "http://yongsanculture.or.kr/design/theme/jfac/images/logo.png",
+      "id": 1778713507285,
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "name": "[용산역사박물관] 월간 청음회_12월 청음회",
+      "category": "행사",
+      "region": "서울",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "용산역사박물관 1층 로비",
+      "target": "누구나",
+      "summary": "용산역사박물관에서 진행하는 12월 월간 청음회 프로그램입니다.",
+      "link": "https://museum.yongsan.go.kr/edus/view?id=920",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507284,
+      "updatedAt": "2026-12-03"
+    },
     {
       "name": "[성동문화재단] 2026 송년 콘서트 [고마웠어, 올해도!]",
       "category": "행사",
