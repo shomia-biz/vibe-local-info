@@ -873,6 +873,38 @@
   ],
   "seoulCultureEvents": [
     {
+      "name": "유성호 평론가의 [윤동주의 사랑- 아아, 젊음은 오래 거기 남아있거라]",
+      "category": "문화",
+      "region": "서울",
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29",
+      "location": "문학의집·서울 산림문학관 1층 중앙홀",
+      "target": "누구나",
+      "summary": "유성호 평론가의 문학 강연 프로그램 [윤동주의 사랑- 아아, 젊음은 오래 거기 남아있거라]",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160437&menuNo=200011",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507289,
+      "updatedAt": "2026-12-06"
+    },
+    {
+      "name": "수요문학광장 : 도종환 시인의 [삶과 시]",
+      "category": "문화",
+      "region": "서울",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "location": "문학의집·서울 산림문학관",
+      "target": "누구나",
+      "summary": "도종환 시인의 '삶과 시'를 주제로 진행되는 수요문학광장 강연 프로그램",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160438&menuNo=200011",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507288,
+      "updatedAt": "2026-12-06"
+    },
+    {
       "name": "[마포구립서강도서관] 11-12월/성인메이킹 [오일파스텔로 그리는 따뜻한 하루] / Book Cx클래스",
       "category": "문화",
       "region": "서울",
@@ -5305,6 +5337,23 @@
   ],
   "nationalExhibitionEvents": [],
   "seoulEvents": [
+    {
+      "name": "[마포문화재단] 2027 마포문화재단 신년음악회",
+      "category": "행사",
+      "region": "서울",
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "location": "마포아트센터 아트홀맥",
+      "target": "8세이상 관람가능(미취학아동입장불가)",
+      "summary": "마포문화재단에서 주최하는 2027년 신년음악회 콘서트 행사입니다.",
+      "link": "https://www.mfac.or.kr/performance/whole_view.jsp?sc_b_category=17&sc_b_code=BOARD_1207683401&pk_seq=2736&page=1",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://www.mfac.or.kr/mapoArt/f/upload/show/show_0_20261126152838.jpg",
+      "id": 1778713507287,
+      "updatedAt": "2026-12-06"
+    },
     {
       "name": "[용산문화재단] 해설이 있는 탱고와 반도네온의 선율",
       "category": "행사",
