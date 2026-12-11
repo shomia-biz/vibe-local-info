@@ -14873,6 +14873,22 @@
   ],
   "incheonBenefits": [
     {
+      "name": "서구 아빠육아휴직 장려금",
+      "category": "혜택",
+      "region": "인천",
+      "startDate": "2026-12-11",
+      "endDate": "상시",
+      "location": "인천광역시 서해구",
+      "target": "영유아, 아동, 청소년",
+      "summary": "남성근로자의 육아휴직을 장려하고 양육에 따른 경제적 부담을 완화함으로써 일과 가정생활의 양립 및 가족친화적인 사회 환경 조성.",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000017&wlfareInfoReldBztpCd=02",
+      "serviceField": "보육 교육",
+      "supportType": "현금",
+      "targetGroup": "개인",
+      "id": 1778713507297,
+      "updatedAt": "2026-12-11"
+    },
+    {
       "name": "인플루엔자예방접종사업",
       "category": "혜택",
       "region": "인천",
