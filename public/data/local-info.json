@@ -3789,6 +3789,22 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "[서울시립미술관 서소문본관] 2027 서울 문화의 밤 연계 [수어통역 전시 해설]_1월",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "location": "서울시립미술관 서소문본관 1층 전시실",
+      "target": "누구나",
+      "summary": "서울시립미술관 서소문본관에서 2027 서울 문화의 밤과 연계하여 진행하는 수어통역 전시 해설 프로그램",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160491&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507296,
+      "updatedAt": "2026-12-11"
+    },
+    {
       "name": "[갤러리 그라프] 유희의 시학(The Poetics of Play) 다미앙 카반, 주진스",
       "category": "전시",
       "region": "서울",
