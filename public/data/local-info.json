@@ -873,6 +873,40 @@
   ],
   "seoulCultureEvents": [
     {
+      "name": "[구립증산도서관] 12월 미니멀 북큐레이션 [달마다, 나를 아끼는 습관] 하루를 담아두는 방법",
+      "category": "문화",
+      "region": "서울",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-21",
+      "location": "2층 종합자료실",
+      "target": "누구나",
+      "summary": "은평구립증산도서관에서 진행하는 12월 미니멀 북큐레이션 프로그램 '달마다, 나를 아끼는 습관 - 하루를 담아두는 방법'입니다.",
+      "link": "https://www.eplib.or.kr/jslib/menu/10457/program/30028/eventLectureDetail.do?currentPageNo=1&lectureIdx=238948&manageCd=MB&searchTarget=&searchStatus=OPEN",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://www.eplib.or.kr/include/image/common/ico_sns_favicon.png",
+      "id": 1778713507300,
+      "updatedAt": "2026-12-12"
+    },
+    {
+      "name": "JCC 건축탐방 : 안도 타다오 건축을 읽다",
+      "category": "문화",
+      "region": "서울",
+      "startDate": "2026-12-02",
+      "endDate": "2027-01-26",
+      "location": "JCC재능아트센터, 재능크리에이티브센터",
+      "target": "누구나",
+      "summary": "세계적인 건축 거장, 안도 타다오가 설계한 JCC 재능문화센터 건물을 탐방하는 프로그램입니다.",
+      "link": "https://nol.yanolja.com/ticket/products/26006585",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://ticketimage.interpark.com/Play/image/large/26/26006585_p.gif",
+      "id": 1778713507298,
+      "updatedAt": "2026-12-12"
+    },
+    {
       "name": "유성호 평론가의 [윤동주의 사랑- 아아, 젊음은 오래 거기 남아있거라]",
       "category": "문화",
       "region": "서울",
@@ -3788,6 +3822,22 @@
     }
   ],
   "seoulExhibitionEvents": [
+    {
+      "name": "민경숙 초대 개인전",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-27",
+      "location": "서울특별시 종로구 인사동길 32 (관훈동) 통인화랑 3F, 5F갤러리",
+      "target": "누구나, 성인, 어린이, 청소년 등",
+      "summary": "작가 민경숙의 초대 개인전으로, 극사실주의 기법으로 풋사과와 꽃의 생명력과 투명 비닐의 빛 반사를 재현하여 관람객에게 위로와 일상의 행복을 전하는 전시입니다.",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160359&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507299,
+      "updatedAt": "2026-12-12"
+    },
     {
       "name": "[서울시립미술관 서소문본관] 2027 서울 문화의 밤 연계 [수어통역 전시 해설]_1월",
       "category": "전시",
