@@ -3823,6 +3823,38 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "[서울역사박물관] 2026년 딜쿠샤 개관 5주년 기념 작은전시 [딜쿠샤 앳 홈]",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-01",
+      "endDate": "2027-06-27",
+      "location": "서울역사박물관 딜쿠샤",
+      "target": "누구나",
+      "summary": "서울역사박물관 딜쿠샤 개관 5주년을 기념하여 개최되는 작은 전시 '딜쿠샤 앳 홈'",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160283&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507302,
+      "updatedAt": "2026-12-13"
+    },
+    {
+      "name": "[노화랑]최병철 개인전 [숲은 빛나고 있다.]",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-15",
+      "location": "노화랑 1,2층 전시장",
+      "target": "누구나",
+      "summary": "노화랑에서 진행하는 최병철 개인전 '숲은 빛나고 있다.' 전시 행사입니다.",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160300&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507301,
+      "updatedAt": "2026-12-13"
+    },
+    {
       "name": "민경숙 초대 개인전",
       "category": "전시",
       "region": "서울",
