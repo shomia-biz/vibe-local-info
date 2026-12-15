@@ -321,12 +321,10 @@ async function fetchGeminiWithFallback(prompt, apiKey, type = 'fetch') {
   const models = [
     'gemini-3.5-flash-lite', // RPM 15, RPD 500
     'gemini-3.1-flash-lite', // RPM 15, RPD 500
-    'gemini-2.5-flash-lite', // RPM 10, RPD 20
-    'gemini-3.7-flash',      // RPM 5, RPD 20
+    'gemini-3-flash-preview', // RPM 5, RPD 20
+    'gemini-3.8-flash',      // RPM 5, RPD 20
     'gemini-3.6-flash',      // RPM 5, RPD 20
-    'gemini-3.5-flash',      // RPM 5, RPD 20
-    'gemini-3.0-flash',      // RPM 5, RPD 20
-    'gemini-2.5-flash'       // RPM 5, RPD 20
+    'gemini-2.5-flash-lite'  // RPM 10, RPD 20
   ];
   const backoffDelays = [30000, 60000, 120000];
   let attempt = 0;
@@ -376,8 +374,14 @@ async function fetchGeminiWithFallback(prompt, apiKey, type = 'fetch') {
     } catch (fetchErr) {
       lastErrDetail = fetchErr.message;
 
-      if (lastErrDetail.includes('429') || lastErrDetail.includes('Quota') || lastErrDetail.includes('RESOURCE_EXHAUSTED')) {
-        console.log(`   🔄 [${currentModel}] 한도 초과 감지! 다음 모델로 즉시 교체합니다...`);
+      if (
+        lastErrDetail.includes('429') ||
+        lastErrDetail.includes('Quota') ||
+        lastErrDetail.includes('RESOURCE_EXHAUSTED') ||
+        lastErrDetail.includes('HTTP Error 404') ||
+        lastErrDetail.includes('NOT_FOUND')
+      ) {
+        console.log(`   🔄 [${currentModel}] 한도 초과 또는 미지원 모델 감지! 다음 모델로 즉시 교체합니다...`);
         modelIndex++;
         attempt = 0;
         continue;
