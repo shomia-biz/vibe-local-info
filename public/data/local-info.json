@@ -3855,6 +3855,23 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "그림책의 안쪽: 일본 그림책 작가 3인의 창작 노트",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-14",
+      "location": "아트센터림 1층 아트윈도우, 2층 갤러리 1,2관",
+      "target": "누구나",
+      "summary": "일본 그림책 작가 3인의 창작 노트를 만나볼 수 있는 전시로, 아트센터림에서 진행됩니다.",
+      "link": "https://www.artcenterlim.co.kr/programs/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175777368&t=board",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://cdn.imweb.me/thumbnail/20261120/e4027307ee18a.jpg",
+      "id": 1778713507309,
+      "updatedAt": "2026-12-17"
+    },
+    {
       "name": "[서초문화재단] 2026 AI X 「천 개의 마음」 시리즈 〈BLOOM:ING 감정의 정원〉",
       "category": "전시",
       "region": "서울",
