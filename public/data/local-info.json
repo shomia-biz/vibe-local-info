@@ -3855,6 +3855,38 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "김정도 개인전 《이유와 이유》",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-20",
+      "location": "CN갤러리",
+      "target": "누구나",
+      "summary": "김정도 작가의 개인전 《이유와 이유》 전시 행사",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160480&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507317,
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "name": "ART, UNBOUND : Into Timeless Korean Aesthetics",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-21",
+      "location": "서울시 종로구 율곡로 6, 트윈트리타워 A동 B1층, 6층",
+      "target": "누구나",
+      "summary": "한국의 시공간을 초월한 미학을 주제로 한 전시/미술 행사",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160466&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "id": 1778713507316,
+      "updatedAt": "2026-12-19"
+    },
+    {
       "name": "멀티플 포커스 Multiple Focus",
       "category": "전시",
       "region": "서울",
