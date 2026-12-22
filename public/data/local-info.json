@@ -9945,6 +9945,22 @@
   ],
   "seoulBenefits": [
     {
+      "name": "종로구 둘째아 이상 출산장려 건강보험 가입 지원사업",
+      "category": "혜택",
+      "region": "서울",
+      "startDate": "2026-12-22",
+      "endDate": "상시",
+      "location": "서울특별시 종로구",
+      "target": "영유아, 임신 · 출산, 다자녀",
+      "summary": "성장과정에서 발생할 수 있는 질병이나 상해에 대비할 수 있도록 둘째아 이상 영.유아의 건강과 안전을 위하여 건강보험료를 지원함으로써 출산을 장려하고 보호자의 양육. 경제적 부담을 경감하여 안정적인 환경에서 자녀를 양육할 수 있도록 하고자 함",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000955&wlfareInfoReldBztpCd=02",
+      "serviceField": "임신 출산",
+      "supportType": "현금(보험)",
+      "targetGroup": "개인",
+      "id": 1778713507323,
+      "updatedAt": "2026-12-22"
+    },
+    {
       "name": "보훈가족지원(보훈대상자 위문)",
       "category": "혜택",
       "region": "서울",
@@ -11773,6 +11789,38 @@
     }
   ],
   "kyeonggiBenefits": [
+    {
+      "name": "무연고사망자(무연고사망자 장례비)",
+      "category": "혜택",
+      "region": "경기",
+      "startDate": "2026-12-22",
+      "endDate": "상시",
+      "location": "경기도 복지국 노인복지과",
+      "target": "무연고사망자",
+      "summary": "무연고사망자의 장례비용(관제작, 수의등)",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000914&wlfareInfoReldBztpCd=02",
+      "serviceField": "생활안정",
+      "supportType": "현금",
+      "targetGroup": "개인",
+      "id": 1778713507322,
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "name": "아이소망 지원사업",
+      "category": "혜택",
+      "region": "경기",
+      "startDate": "2026-12-22",
+      "endDate": "상시",
+      "location": "경기도 광명시 보건소 감염병관리과",
+      "target": "임신이 어려운 난임부부",
+      "summary": "임신이 어려운 난임부부에게 현재 시행하고 있는 난임부부 시술비 지원 외에 추가로 시술비 본인부담금 일부를 더 지원하여 경제적 부담을 경감뿐만 아니라 아이를 원하는 가정이 출산을 할 수 있도록 지원하여 저출산 극복에 기여",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000893&wlfareInfoReldBztpCd=02",
+      "serviceField": "임신 출산",
+      "supportType": "현금",
+      "targetGroup": "개인",
+      "id": 1778713507321,
+      "updatedAt": "2026-12-22"
+    },
     {
       "name": "노숙자 구호비 등",
       "category": "혜택",
@@ -15248,6 +15296,22 @@
     }
   ],
   "incheonBenefits": [
+    {
+      "name": "고등학교 무상교과서 지원",
+      "category": "혜택",
+      "region": "인천",
+      "startDate": "2026-12-22",
+      "endDate": "상시",
+      "location": "인천광역시교육청 교육행정국 안전복지과",
+      "target": "청소년",
+      "summary": "정규 교육과정에 필요한 교과서 무상 제공을 통한 보편적 교육복지 실현",
+      "link": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000961&wlfareInfoReldBztpCd=02",
+      "serviceField": "보육 교육",
+      "supportType": "현물",
+      "targetGroup": "개인",
+      "id": 1778713507324,
+      "updatedAt": "2026-12-22"
+    },
     {
       "name": "서구 아빠육아휴직 장려금",
       "category": "혜택",
