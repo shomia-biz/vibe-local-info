@@ -3855,6 +3855,23 @@
   ],
   "seoulExhibitionEvents": [
     {
+      "name": "[서울로봇인공지능과학관] 안데르센 인사이드 아웃: 로봇과 동화의 만남",
+      "category": "전시",
+      "region": "서울",
+      "startDate": "2026-12-11",
+      "endDate": "2027-09-30",
+      "location": "서울로봇인공지능과학관 기획전시실 4F",
+      "target": "전 연령 누구나 (8세 미만 보호자 포함 최소 2명 예약 필수)",
+      "summary": "안데르센 동화와 로봇의 만남을 주제로 한 서울로봇인공지능과학관 기획 전시",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160526&menuNo=200009",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://culture.seoul.go.kr/resources/culture/img/sub/culturePotalImg2.jpg",
+      "id": 1778713507325,
+      "updatedAt": "2026-12-23"
+    },
+    {
       "name": "김정도 개인전 《이유와 이유》",
       "category": "전시",
       "region": "서울",
@@ -5582,6 +5599,23 @@
   ],
   "nationalExhibitionEvents": [],
   "seoulEvents": [
+    {
+      "name": "2026 광화문마켓",
+      "category": "행사",
+      "region": "서울",
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-10",
+      "location": "광화문광장 및 세종로공원 일대",
+      "target": "누구나",
+      "summary": "마켓 빌리지 조성을 통한 크리스마스 시즌 소품·먹거리 판매 부스, 글로벌 협업 부스, 몰입형 포토존·체험존 운영",
+      "link": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159960&menuNo=200013",
+      "serviceField": "",
+      "supportType": "",
+      "targetGroup": "",
+      "imageUrl": "https://culture.seoul.go.kr/resources/culture/img/sub/culturePotalImg2.jpg",
+      "id": 1778713507326,
+      "updatedAt": "2026-12-23"
+    },
     {
       "name": "[마포문화재단] 금난새의 올댓 클래식",
       "category": "행사",
